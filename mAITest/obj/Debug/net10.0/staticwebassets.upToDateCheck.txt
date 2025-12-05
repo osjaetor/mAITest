@@ -156,10 +156,12 @@ C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_G
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_icono_grafico.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_Incorrecta.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_Instagram.svg
+C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_Linkedin.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_LogoParaEstadistica.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_Logout.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_Notificaciones.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_ocultar.svg
+C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_Outlook.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_Pregunta.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_Rta-correcta.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_Rta-inocrrecta.svg
@@ -174,6 +176,7 @@ C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_v
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_WhiteLogo.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\js\autoComplete.min.js
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\js\choices.min.js
+C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\js\common.js
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\js\echarts.min.js
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\js\lottie.js
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
@@ -226,6 +229,3 @@ C:\Users\kween\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.0\_
 C:\Users\kween\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.0\_framework\blazor.server.js
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\css\theme.css
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\css\theme.min.css
-C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_Linkedin.svg
-C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_Outlook.svg
-C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\js\common.js

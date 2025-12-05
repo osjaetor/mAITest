@@ -146,8 +146,9 @@ C:\Users\kween\Documents\GitHub\mAITest\mAITest\obj\Debug\net10.0\compressed\dlm
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\obj\Debug\net10.0\compressed\lywce7omdf-{0}-qv44ibese9-qv44ibese9.gz
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\obj\Debug\net10.0\compressed\03mzbekizh-{0}-60xrk48wwr-60xrk48wwr.gz
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\obj\Debug\net10.0\compressed\73d0u8xj7h-{0}-9rnl9qfuqn-9rnl9qfuqn.gz
-C:\Users\kween\Documents\GitHub\mAITest\mAITest\obj\Debug\net10.0\compressed\q27wltcwf0-{0}-cuwuf5cvgk-cuwuf5cvgk.gz
-C:\Users\kween\Documents\GitHub\mAITest\mAITest\obj\Debug\net10.0\compressed\gw8y491xwf-{0}-q3wlpg47hq-q3wlpg47hq.gz
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\obj\Debug\net10.0\compressed\s19mibwyl4-{0}-0vjgtd7l6n-0vjgtd7l6n.gz
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\obj\Debug\net10.0\compressed\qhhhbtqxyj-{0}-py6cd3o0k3-py6cd3o0k3.gz
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\obj\Debug\net10.0\compressed\oo8xixpcn4-{0}-9zqy5oqaom-9zqy5oqaom.gz
+C:\Users\kween\Documents\GitHub\mAITest\mAITest\obj\Debug\net10.0\mAITest.sourcelink.json
+C:\Users\kween\Documents\GitHub\mAITest\mAITest\obj\Debug\net10.0\compressed\q27wltcwf0-{0}-yw8vwhly62-yw8vwhly62.gz
+C:\Users\kween\Documents\GitHub\mAITest\mAITest\obj\Debug\net10.0\compressed\gw8y491xwf-{0}-gzd0v1g1y3-gzd0v1g1y3.gz

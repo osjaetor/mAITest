@@ -1,0 +1,68 @@
+﻿@page "/registro"
+@layout EmptyLayout
+@inject AppConfig AppConfig
+@inject NavigationManager Navigation
+@inject LoaderService LoaderService
+@inject ToastService ToastService
+@rendermode InteractiveServer
+
+<PageTitle>Registro - @AppConfig.ProjectName</PageTitle>
+
+<div id="registration">
+    <div class="image-content"></div>
+    <div class="form-content">
+        <div class="center-content">
+            <div class="logo-content">
+                <img class="logo" src="./images/MAITestElements_Colorlogo.svg" />
+                <span class="title">Registro</span>
+            </div>
+            <div class="form-group">
+                <CustomInput Type="text" @bind-Value="@Email" Label="Correo electrónico" Placeholder="Correo electrónico" Required="true" Validate="FormSubmitted" />
+            </div>
+            <div class="form-group">
+                <CustomInput Type="text" @bind-Value="@Username" Label="Nombre de Usuario" Placeholder="Nombre de Usuario" Required="true" Validate="FormSubmitted" />
+            </div>
+            <div class="form-group">
+                <CustomInput Type="password" @bind-Value="@Password" Label="Contraseña" Placeholder="Contraseña" Required="true" Validate="FormSubmitted" />
+            </div>
+            <div class="form-group">
+                <CustomInput Type="password" @bind-Value="@RepeatPassword" Label="Confirmar Contraseña" Placeholder="Confirmar Contraseña" Required="true" Validate="FormSubmitted" />
+            </div>
+            <div class="form-group">
+                <CustomButton OnClick="OnClickRegistration" Text="Registrase" Class="btn-login" />
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    public string? Email { get; set; }
+    public string? Username { get; set; }
+    public string? Password { get; set; }
+    public string? RepeatPassword { get; set; }
+    public bool FormSubmitted { get; set; } = false;
+
+
+    protected override void OnInitialized()
+    {
+        LoaderService.Hide();
+    }
+
+    void OnClickRegistration()
+    {
+        FormSubmitted = true;
+        if (string.IsNullOrEmpty(Username) || string.IsNullOrEmpty(Password))
+        {
+            ToastService.ShowToast(ToastLevel.Warning, "Complete todos los campos obligatorios para continuar");
+        }
+        else
+        {
+            LoaderService.Show();
+            Navigation.NavigateTo("/inicio");
+            // ToastService.ShowToast(ToastLevel.Error, "Credenciales no validas");
+        }
+    }
+
+}
+
+

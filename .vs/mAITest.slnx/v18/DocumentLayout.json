@@ -3,16 +3,20 @@
   "WorkspaceRootPath": "C:\\Users\\kween\\Documents\\GitHub\\mAITest\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{3E3B143B-99BD-975C-33A9-71E53EF5277B}|mAITest\\mAITest.csproj|c:\\users\\kween\\documents\\github\\maitest\\maitest\\components\\pages\\registrationpage.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3E3B143B-99BD-975C-33A9-71E53EF5277B}|mAITest\\mAITest.csproj|solutionrelative:maitest\\components\\pages\\registrationpage.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{3E3B143B-99BD-975C-33A9-71E53EF5277B}|mAITest\\mAITest.csproj|c:\\users\\kween\\documents\\github\\maitest\\maitest\\components\\pages\\loginpage.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{3E3B143B-99BD-975C-33A9-71E53EF5277B}|mAITest\\mAITest.csproj|solutionrelative:maitest\\components\\pages\\loginpage.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{3E3B143B-99BD-975C-33A9-71E53EF5277B}|mAITest\\mAITest.csproj|c:\\users\\kween\\documents\\github\\maitest\\maitest\\wwwroot\\js\\common.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{3E3B143B-99BD-975C-33A9-71E53EF5277B}|mAITest\\mAITest.csproj|solutionrelative:maitest\\wwwroot\\js\\common.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{3E3B143B-99BD-975C-33A9-71E53EF5277B}|mAITest\\mAITest.csproj|c:\\users\\kween\\documents\\github\\maitest\\maitest\\wwwroot\\less\\theme.less||{28C69EDA-EDF9-4CA8-9EBE-443348B6D916}",
       "RelativeMoniker": "D:0:0:{3E3B143B-99BD-975C-33A9-71E53EF5277B}|mAITest\\mAITest.csproj|solutionrelative:maitest\\wwwroot\\less\\theme.less||{28C69EDA-EDF9-4CA8-9EBE-443348B6D916}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E3B143B-99BD-975C-33A9-71E53EF5277B}|mAITest\\mAITest.csproj|c:\\users\\kween\\documents\\github\\maitest\\maitest\\wwwroot\\js\\common.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{3E3B143B-99BD-975C-33A9-71E53EF5277B}|mAITest\\mAITest.csproj|solutionrelative:maitest\\wwwroot\\js\\common.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{3E3B143B-99BD-975C-33A9-71E53EF5277B}|mAITest\\mAITest.csproj|c:\\users\\kween\\documents\\github\\maitest\\maitest\\components\\pages\\historypage.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -51,19 +55,32 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "RegistrationPage.razor",
+              "DocumentMoniker": "C:\\Users\\kween\\Documents\\GitHub\\mAITest\\mAITest\\Components\\Pages\\RegistrationPage.razor",
+              "RelativeDocumentMoniker": "mAITest\\Components\\Pages\\RegistrationPage.razor",
+              "ToolTip": "C:\\Users\\kween\\Documents\\GitHub\\mAITest\\mAITest\\Components\\Pages\\RegistrationPage.razor",
+              "RelativeToolTip": "mAITest\\Components\\Pages\\RegistrationPage.razor",
+              "ViewState": "AgIAACkAAAAAAAAAAAAAAC8AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-05T13:56:41.983Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "LoginPage.razor",
               "DocumentMoniker": "C:\\Users\\kween\\Documents\\GitHub\\mAITest\\mAITest\\Components\\Pages\\LoginPage.razor",
               "RelativeDocumentMoniker": "mAITest\\Components\\Pages\\LoginPage.razor",
               "ToolTip": "C:\\Users\\kween\\Documents\\GitHub\\mAITest\\mAITest\\Components\\Pages\\LoginPage.razor",
               "RelativeToolTip": "mAITest\\Components\\Pages\\LoginPage.razor",
-              "ViewState": "AgIAAB4AAAAAAAAAAAAAADsAAAAoAAAAAAAAAA==",
+              "ViewState": "AgIAAAEAAAAAAAAAAADwvw4AAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2025-12-05T13:33:51.078Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "common.js",
               "DocumentMoniker": "C:\\Users\\kween\\Documents\\GitHub\\mAITest\\mAITest\\wwwroot\\js\\common.js",
               "RelativeDocumentMoniker": "mAITest\\wwwroot\\js\\common.js",
@@ -76,7 +93,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "StatsPage.razor",
               "DocumentMoniker": "C:\\Users\\kween\\Documents\\GitHub\\mAITest\\mAITest\\Components\\Pages\\StatsPage.razor",
               "RelativeDocumentMoniker": "mAITest\\Components\\Pages\\StatsPage.razor",
@@ -89,7 +106,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "HistoryPage.razor",
               "DocumentMoniker": "C:\\Users\\kween\\Documents\\GitHub\\mAITest\\mAITest\\Components\\Pages\\HistoryPage.razor",
               "RelativeDocumentMoniker": "mAITest\\Components\\Pages\\HistoryPage.razor",
@@ -102,7 +119,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "TopicStat.cs",
               "DocumentMoniker": "C:\\Users\\kween\\Documents\\GitHub\\mAITest\\mAITest\\Models\\TopicStat.cs",
               "RelativeDocumentMoniker": "mAITest\\Models\\TopicStat.cs",
@@ -115,7 +132,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "ContactPage.razor",
               "DocumentMoniker": "C:\\Users\\kween\\Documents\\GitHub\\mAITest\\mAITest\\Components\\Pages\\ContactPage.razor",
               "RelativeDocumentMoniker": "mAITest\\Components\\Pages\\ContactPage.razor",
@@ -128,7 +145,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "Toast.razor",
               "DocumentMoniker": "C:\\Users\\kween\\Documents\\GitHub\\mAITest\\mAITest\\Components\\Shared\\Toast.razor",
               "RelativeDocumentMoniker": "mAITest\\Components\\Shared\\Toast.razor",
@@ -147,7 +164,7 @@
               "RelativeDocumentMoniker": "mAITest\\wwwroot\\less\\theme.less",
               "ToolTip": "C:\\Users\\kween\\Documents\\GitHub\\mAITest\\mAITest\\wwwroot\\less\\theme.less",
               "RelativeToolTip": "mAITest\\wwwroot\\less\\theme.less",
-              "ViewState": "AgIAAFUGAAAAAAAAAAAAAHQGAAAtAAAAAAAAAA==",
+              "ViewState": "AgIAADsDAAAAAAAAAAAUwE8DAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001682|",
               "WhenOpened": "2025-12-04T16:31:49.457Z",
               "EditorCaption": ""
