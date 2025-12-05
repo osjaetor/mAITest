@@ -1,0 +1,134 @@
+﻿@rendermode InteractiveServer
+@inject IJSRuntime JS
+@inject AppConfig AppConfig
+@inject NavigationManager Navigation
+@inject LoaderService LoaderService
+
+<div id="menu" class="sidebar opened">
+    @* <div class="sidebar-wrapper">
+        <div class="logo-content">
+            <img src="./images/logo.svg" />
+        </div>
+        <nav class="nav">
+            <a href="/customers" class="option has-submenu @(Navigation.Uri.Contains("/customers") ? "active" : "")">
+                <p>Clientes</p>
+                <div class="option-icon icon-events"></div>
+                <div class="submenu">
+                    <NavLink href="/customers" Match="NavLinkMatch.All" class="suboption">
+                        <div class="option-icon icon-list"></div>
+                        <p>Listado</p>
+                    </NavLink>
+                    <NavLink href="/customers/create" class="suboption">
+                        <div class="option-icon icon-add"></div>
+                        <p>Nuevo</p>
+                    </NavLink>
+                </div>
+            </a>
+
+
+            <a href="/events" class="option has-submenu @(Navigation.Uri.Contains("/events") ? "active" : "")">
+                <p>Eventos</p>
+                <div class="option-icon icon-events"></div>
+                <div class="submenu">
+                    <NavLink href="/events" Match="NavLinkMatch.All" class="suboption">
+                        <div class="option-icon icon-list"></div>
+                        <p>Listado</p>
+                    </NavLink>
+                    <NavLink href="/events/create" class="suboption">
+                        <div class="option-icon icon-add"></div>
+                        <p>Nuevo</p>
+                    </NavLink>
+                </div>
+            </a>
+
+            <a href="/campaigns" class="option has-submenu @(Navigation.Uri.Contains("/campaigns") ? "active" : "")">
+                <p>Campañas</p>
+                <div class="option-icon icon-campaigns"></div>
+                <div class="submenu">
+                    <NavLink href="/campaigns" Match="NavLinkMatch.All" class="suboption">
+                        <div class="option-icon icon-list"></div>
+                        <p>Listado</p>
+                    </NavLink>
+                    <NavLink href="/campaigns/create" class="suboption">
+                        <div class="option-icon icon-add"></div>
+                        <p>Nuevo</p>
+                    </NavLink>
+                </div>
+            </a>
+
+            <a href="/audiences" class="option has-submenu @(Navigation.Uri.Contains("/audiences") ? "active" : "")">
+                <p>Audiencia</p>
+                <div class="option-icon icon-audience"></div>
+                <div class="submenu">
+                    <NavLink href="/audiences" Match="NavLinkMatch.All" class="suboption">
+                        <div class="option-icon icon-list"></div>
+                        <p>Listas</p>
+                    </NavLink>
+                    <NavLink href="/audiences/create" class="suboption">
+                        <div class="option-icon icon-add"></div>
+                        <p>Nueva lista</p>
+                    </NavLink>
+                    <NavLink href="/audiences/0/contacts/create" class="suboption">
+                        <div class="option-icon icon-add-contact"></div>
+                        <p>Nuevo contacto</p>
+                    </NavLink>
+                    <NavLink href="/audiences/import-contacts" class="suboption">
+                        <div class="option-icon icon-import"></div>
+                        <p>Importar contactos</p>
+                    </NavLink>
+                </div>
+            </a>
+
+            <a href="/templates" class="option has-submenu @(Navigation.Uri.Contains("/templates") ? "active" : "")">
+                <p>Templates</p>
+                <div class="option-icon icon-templates"></div>
+                <div class="submenu">
+                    <NavLink href="/templates" Match="NavLinkMatch.All" class="suboption">
+                        <div class="option-icon icon-list"></div>
+                        <p>Listado</p>
+                    </NavLink>
+                    <NavLink href="/templates/create" class="suboption">
+                        <div class="option-icon icon-add"></div>
+                        <p>Nuevo</p>
+                    </NavLink>
+                </div>
+            </a>
+
+            <a href="/users" class="option has-submenu @(Navigation.Uri.Contains("/users") ? "active" : "")">
+                <p>Usuarios</p>
+                <div class="option-icon icon-events"></div>
+                <div class="submenu">
+                    <NavLink href="/users" Match="NavLinkMatch.All" class="suboption">
+                        <div class="option-icon icon-list"></div>
+                        <p>Listado</p>
+                    </NavLink>
+                    <NavLink href="/users/create" class="suboption">
+                        <div class="option-icon icon-add"></div>
+                        <p>Nuevo</p>
+                    </NavLink>
+                </div>
+            </a>
+
+        </nav>
+        <div class="footer-content"></div>
+    </div> *@
+</div>
+
+@code {
+
+    protected override void OnInitialized()
+    {
+        Navigation.LocationChanged += OnLocationChanged;
+    }
+
+    private void OnLocationChanged(object sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e)
+    {
+        LoaderService.Show();
+        StateHasChanged();
+    }
+
+    public void Dispose()
+    {
+        Navigation.LocationChanged -= OnLocationChanged;
+    }
+}

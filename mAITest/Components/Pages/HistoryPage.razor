@@ -1,0 +1,224 @@
+﻿@page "/historial"
+@layout MainLayout
+@inject AppConfig AppConfig
+@inject NavigationManager Navigation
+@inject LoaderService LoaderService
+@inject ToastService ToastService
+@inject IJSRuntime JS
+@rendermode InteractiveServer
+
+<PageTitle>@AppConfig.ProjectName</PageTitle>
+
+<div id="history">
+    @foreach (var historyTest in History.Select((item, index) => (item, index)))
+    {
+        <div class="history-test  @(historyTest.index == 0 ? "opened" : "")" data-history-id="@historyTest.item.TestID">
+            <div class="history-test-header" @onclick="() => ToggleHistory(historyTest.item.TestID)">
+                <span class="history-test-name">@historyTest.item.Name</span>
+                <img src="./images/MAITestElements_ArrowOn.svg" class="icon-arrow" />
+            </div>
+            <div class="history-test-content">
+                <div class="column">
+                    <div class="field">
+                        <img src="./images/MAITestElements_Tema.svg" />
+                        <span class="label">Tema</span>
+                        <span class="value">@historyTest.item.Topic</span>
+                    </div>
+                    <div class="field">
+                        <img src="./images/MAITestElements_Fecha.svg" />
+                        <span class="label">Fecha</span>
+                        <span class="value">@(historyTest.item.TestDate?.ToString("dd/MM/yy") ?? "")</span>
+                    </div>
+                </div>
+                <div class="column column-stats">
+                    <div class="stats-header">
+                        <img src="./images/MAITestElements_Pregunta.svg" />
+                        <span class="label">Preguntas</span>
+                        <span class="value">@historyTest.item.Questions.Count</span>
+                    </div>
+                    <div class="stats-content">
+                        <div class="stats">
+                            @if (historyTest.item.TotalSuccess > 0)
+                            {
+                            <div class="stat">
+                                <img src="./images/MAITestElements_Rta-correcta.svg" />
+                                <span class="label">Correctas</span>
+                                <span class="value">@historyTest.item.TotalSuccess</span>
+                            </div>
+                            }
+                            @if (historyTest.item.TotalFailure > 0)
+                            {
+                            <div class="stat">
+                                <img src="./images/MAITestElements_Rta-inocrrecta.svg" />
+                                <span class="label">Incorrectas</span>
+                                <span class="value">@historyTest.item.TotalFailure</span>
+                            </div>
+                            }
+                            @if (historyTest.item.TotalEmpty > 0)
+                            {
+                            <div class="stat">
+                                <img src="./images/MAITestElements_Rta-sinRta.svg" />
+                                <span class="label">Sin respuesta</span>
+                                <span class="value">@historyTest.item.TotalEmpty</span>
+                            </div>
+                            }
+                        </div>
+                        <div class="chart-content">
+                            <div id="@($"chart{historyTest.item.TestID}")" class="chart"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="column center">
+                    <CustomButton OnClick="() => ViewResults(historyTest.item)" Text="Ver resultados" Class="btn-results" />
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    public List<Test> History = new List<Test>();
+
+    bool ShouldLoadCharts = false;
+
+
+    protected override void OnInitialized()
+    {
+        History = new List<Test>
+        {
+            new Test()
+            {
+                TestID = 1,
+                Name = "Nombre del Test 1",
+                Topic = "Tema del test",
+                TestDate = DateTime.Now,
+                TotalSuccess = 2,
+                TotalFailure = 0,
+                TotalEmpty = 1,
+                Questions = new List<Question>
+                {
+                    new Question
+                    {
+                        QuestionID = 101,
+                        Number = 1,
+                        Answer = 3,
+                        Title = "¿Cuál es la capital de Francia?",
+                        Options = new List<QuestionOption>
+                        {
+                            new QuestionOption { QuestionOptionID = 1, Description = "Madrid" },
+                            new QuestionOption { QuestionOptionID = 2, Description = "Roma" },
+                            new QuestionOption { QuestionOptionID = 3, Description = "París" },
+                            new QuestionOption { QuestionOptionID = 4, Description = "Berlín" }
+                        }
+                    },
+                    new Question
+                    {
+                        QuestionID = 102,
+                        Number = 2,
+                        Title = "¿Qué planeta es conocido como el planeta rojo?",
+                        Answer = 7,
+                        Options = new List<QuestionOption>
+                        {
+                            new QuestionOption { QuestionOptionID = 5, Description = "Venus" },
+                            new QuestionOption { QuestionOptionID = 6, Description = "Júpiter" },
+                            new QuestionOption { QuestionOptionID = 7, Description = "Marte" },
+                            new QuestionOption { QuestionOptionID = 8, Description = "Saturno" }
+                        }
+                    },
+                    new Question
+                    {
+                        QuestionID = 103,
+                        Number = 3,
+                        Title = "¿Cuál es el metal más ligero?",
+                        Answer = 11,
+                        Options = new List<QuestionOption>
+                        {
+                            new QuestionOption { QuestionOptionID = 9, Description = "Hierro" },
+                            new QuestionOption { QuestionOptionID = 10, Description = "Aluminio" },
+                            new QuestionOption { QuestionOptionID = 11, Description = "Litio" },
+                            new QuestionOption { QuestionOptionID = 12, Description = "Titanio" }
+                        }
+                    }
+                }
+            },
+            new Test()
+            {
+                TestID = 2,
+                Name = "Nombre del Test 2",
+                Topic = "Tema del test",
+                TestDate = DateTime.Now,
+                TotalSuccess = 2,
+                TotalFailure = 1,
+                TotalEmpty = 0,
+                Questions = new List<Question>
+                {
+                    new Question
+                    {
+                        QuestionID = 101,
+                        Number = 1,
+                        Answer = 3,
+                        Title = "¿Cuál es la capital de Francia?",
+                        Options = new List<QuestionOption>
+                        {
+                            new QuestionOption { QuestionOptionID = 1, Description = "Madrid" },
+                            new QuestionOption { QuestionOptionID = 2, Description = "Roma" },
+                            new QuestionOption { QuestionOptionID = 3, Description = "París" },
+                            new QuestionOption { QuestionOptionID = 4, Description = "Berlín" }
+                        }
+                    },
+                    new Question
+                    {
+                        QuestionID = 102,
+                        Number = 2,
+                        Title = "¿Qué planeta es conocido como el planeta rojo?",
+                        Answer = 7,
+                        Options = new List<QuestionOption>
+                        {
+                            new QuestionOption { QuestionOptionID = 5, Description = "Venus" },
+                            new QuestionOption { QuestionOptionID = 6, Description = "Júpiter" },
+                            new QuestionOption { QuestionOptionID = 7, Description = "Marte" },
+                            new QuestionOption { QuestionOptionID = 8, Description = "Saturno" }
+                        }
+                    },
+                    new Question
+                    {
+                        QuestionID = 103,
+                        Number = 3,
+                        Title = "¿Cuál es el metal más ligero?",
+                        Answer = 11,
+                        Options = new List<QuestionOption>
+                        {
+                            new QuestionOption { QuestionOptionID = 9, Description = "Hierro" },
+                            new QuestionOption { QuestionOptionID = 10, Description = "Aluminio" },
+                            new QuestionOption { QuestionOptionID = 11, Description = "Litio" },
+                            new QuestionOption { QuestionOptionID = 12, Description = "Titanio" }
+                        }
+                    }
+                }
+            }
+        };
+        ShouldLoadCharts = true;
+        LoaderService.Hide();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (ShouldLoadCharts)
+        {
+            ShouldLoadCharts = false;
+            await JS.InvokeVoidAsync("LoadHistoryTestCharts", History);
+        }
+    }
+
+    async Task ToggleHistory(int id)
+    {
+        await JS.InvokeVoidAsync("ToggleHistory", id);
+    }
+
+    void ViewResults(Test historyTest)
+    {
+        Navigation.NavigateTo($"/test/{historyTest.TestID}");
+    }
+}
+
+

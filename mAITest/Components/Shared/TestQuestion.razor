@@ -1,0 +1,41 @@
+﻿<div class="question">
+    <div class="question-header">
+        <div class="number-block @(
+             Checked == false
+                 ? ""
+                 : (UserAnswer == Answer ? "success" : "error")
+                                                                              )">
+            <span class="number">@(Number + ".")</span>
+        </div>
+        <span class="description">@Title</span>
+    </div>
+    <div class="question-content">
+        @foreach (var opt in Options)
+        {
+            <div class="question-option
+                    @(UserAnswer == opt.QuestionOptionID ? "selected" : "")
+                        @(Checked == false ? "" : (Answer == opt.QuestionOptionID ? "success" : "error"))"
+                 @onclick="() => SelectOption.InvokeAsync(opt)">
+                <div class="circle"></div>
+                <span class="description">
+                    @opt.Description
+                </span>
+                @if (Checked == true && UserAnswer == opt.QuestionOptionID)
+                {
+                    <span class="selected-tag">Seleccionada</span>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter] public int? Number { get; set; }
+    [Parameter] public string? Title { get; set; } = "";
+    [Parameter] public List<QuestionOption>? Options { get; set; } = new List<QuestionOption>();
+    [Parameter] public int? Answer { get; set; }
+    [Parameter] public int? UserAnswer { get; set; }
+    [Parameter] public bool? Checked { get; set; } = false;
+    [Parameter, EditorRequired] public EventCallback<QuestionOption> SelectOption { get; set; }
+
+}

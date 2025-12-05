@@ -1,0 +1,104 @@
+﻿@page "/"
+@page "/login"
+@layout EmptyLayout
+@inject AppConfig AppConfig
+@inject NavigationManager Navigation
+@inject LoaderService LoaderService
+@inject ToastService ToastService
+@rendermode InteractiveServer
+
+<PageTitle>Acceso - @AppConfig.ProjectName</PageTitle>
+
+<div id="login">
+    <div class="image-content"></div>
+    <div class="form-content">
+        <div class="center-content">
+            <img class="logo" src="./images/MAITestElements_Colorlogo.svg" />
+            <div class="form-group">
+                <CustomInput Type="text" @bind-Value="@Username" Label="Correo electrónico" Placeholder="Correo electrónico" Required="true" Validate="FormSubmitted" />
+            </div>
+            <div class="form-group">
+                <CustomInput Type="password" @bind-Value="@Password" Label="Contraseña" Placeholder="Contraseña" Required="true" Validate="FormSubmitted" />
+            </div>
+            <div class="form-group">
+                <a @onclick="() => LostPasswordModal.Show()" class="link-lost-password">¿Olvidó su contraseña?</a>
+            </div>
+            <div class="form-group">
+                <CustomButton OnClick="SendLogin" Text="Acceder" Class="btn-login" />
+            </div>
+            <div class="form-group center-align">
+                <span class="access-with">O ingrese con</span>
+                <ul class="nav-rrss">
+                    <li>
+                        <a @onclick="OnClickGoogle">
+                            <img src="./images/MAITestElements_Google.svg" />
+                        </a>
+                    </li>
+                    <li>
+                        <a @onclick="OnClickLinkedin">
+                            <img src="./images/MAITestElements_Linkedin.svg" />
+                        </a>
+                    </li>
+                    <li>
+                        <a @onclick="OnClickMicrosoft">
+                            <img src="./images/MAITestElements_Outlook.svg" />
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <span class="version">@($"V{AppConfig.Version}")</span>
+        </div>
+    </div>
+    <LostPasswordModal @ref="LostPasswordModal" />
+</div>
+
+@code {
+    public string? Username { get; set; }
+    public string? Password { get; set; }
+    public bool FormSubmitted { get; set; } = false;
+
+    LostPasswordModal LostPasswordModal;
+
+    protected override void OnInitialized()
+    {
+        LoaderService.Hide();
+    }
+
+    void OnClickLinkedin()
+    {
+
+    }
+
+    void OnClickGoogle()
+    {
+
+    }
+
+    void OnClickMicrosoft()
+    {
+
+    }
+
+    void ConfirmAction()
+    {
+        Console.WriteLine("Acción confirmada!");
+    }
+
+    void SendLogin()
+    {
+        FormSubmitted = true;
+        if (string.IsNullOrEmpty(Username) || string.IsNullOrEmpty(Password))
+        {
+            ToastService.ShowToast(ToastLevel.Warning, "Complete todos los campos obligatorios para continuar");
+        }
+        else
+        {
+            LoaderService.Show();
+            Navigation.NavigateTo("/inicio");
+            // ToastService.ShowToast(ToastLevel.Error, "Credenciales no validas");
+        }
+    }
+
+}
+
+

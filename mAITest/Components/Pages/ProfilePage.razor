@@ -1,0 +1,25 @@
+﻿@page "/perfil"
+@layout MainLayout
+@inject AppConfig AppConfig
+@inject NavigationManager Navigation
+@inject LoaderService LoaderService
+@inject ToastService ToastService
+@rendermode InteractiveServer
+
+<PageTitle>@AppConfig.ProjectName</PageTitle>
+
+<div id="profile">
+    
+</div>
+
+@code {
+   
+    protected override void OnInitialized()
+    {
+        LoaderService.Hide();
+    }
+
+
+}
+
+

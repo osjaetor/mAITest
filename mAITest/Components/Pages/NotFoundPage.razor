@@ -1,0 +1,35 @@
+﻿@page "/not-found"
+@layout EmptyLayout
+@inject LoaderService LoaderService
+@inject AppConfig AppConfig
+@inject NavigationManager Navigation
+
+<PageTitle>@AppConfig.ProjectName</PageTitle>
+
+<div id="notFound">
+    <div class="card">
+        <div class="left-content">
+            <img src="./images/MAITestElements-errorIlus.png" />
+        </div>
+        <div class="right-content">
+            <span class="title">Contenido no disponible</span>
+            <span class="subtitle">
+                El contenido solicitado no existe
+                o no está disponible.
+            </span>
+            <CustomButton OnClick="GoToIndex" Text="Ir a inicio" Class="btn-back" />
+        </div>
+    </div>
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        LoaderService.Hide();
+    }
+
+    void GoToIndex()
+    {
+        Navigation.NavigateTo("/inicio");
+    }
+}

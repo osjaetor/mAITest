@@ -1,0 +1,118 @@
+﻿@page "/mis-estadisticas"
+@layout MainLayout
+@inject AppConfig AppConfig
+@inject NavigationManager Navigation
+@inject LoaderService LoaderService
+@inject ToastService ToastService
+@inject IJSRuntime JS
+@rendermode InteractiveServer
+
+<PageTitle>@AppConfig.ProjectName</PageTitle>
+
+<div id="stats">
+    @foreach (var topicStat in TopicStats)
+    {
+        <div class="topic-stat">
+            <div class="topic-stat-header">
+                <span class="topic-stat-name">@topicStat.Name</span>
+            </div>
+            <div class="topic-stat-content">
+                <div class="stats">
+                    @if (topicStat.TotalSuccessPercent > 0)
+                    {
+                        <div class="stat">
+                            <img src="./images/MAITestElements_Rta-correcta.svg" />
+                            <span class="label">Correctas</span>
+                            <span class="value">@($"{topicStat.TotalSuccessPercent}%")</span>
+                        </div>
+                    }
+                    @if (topicStat.TotalFailurePercent > 0)
+                    {
+                        <div class="stat">
+                            <img src="./images/MAITestElements_Rta-inocrrecta.svg" />
+                            <span class="label">Incorrectas</span>
+                            <span class="value">@($"{topicStat.TotalFailurePercent}%")</span>
+                        </div>
+                    }
+                    @if (topicStat.TotalEmptyPercent > 0)
+                    {
+                        <div class="stat">
+                            <img src="./images/MAITestElements_Rta-sinRta.svg" />
+                            <span class="label">Sin respuesta</span>
+                            <span class="value">@($"{topicStat.TotalEmptyPercent}%")</span>
+                        </div>
+                    }
+                </div>
+                <div class="chart-content">
+                    <div id="@($"chart{topicStat.TopicStatID}")" class="chart"></div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    public List<TopicStat> TopicStats = new List<TopicStat>();
+
+    bool ShouldLoadCharts = false;
+
+    protected override void OnInitialized()
+    {
+        TopicStats = new List<TopicStat>
+        {
+            new TopicStat()
+            {
+                TopicStatID = 1,
+                Name = "Nombre del tema 1",
+                TotalSuccessPercent = 70,
+                TotalFailurePercent = 20,
+                TotalEmptyPercent = 10
+            },
+            new TopicStat()
+            {
+                TopicStatID = 2,
+                Name = "Nombre del tema 2",
+                TotalSuccessPercent = 95,
+                TotalFailurePercent = 5,
+                TotalEmptyPercent = 0
+            },
+            new TopicStat()
+            {
+                TopicStatID = 3,
+                Name = "Nombre del tema 3",
+                TotalSuccessPercent = 62,
+                TotalFailurePercent = 38,
+                TotalEmptyPercent = 0
+            },
+            new TopicStat()
+            {
+                TopicStatID = 4,
+                Name = "Nombre del tema 4",
+                TotalSuccessPercent = 70,
+                TotalFailurePercent = 20,
+                TotalEmptyPercent = 10
+            },
+            new TopicStat()
+            {
+                TopicStatID = 5,
+                Name = "Nombre del tema 5",
+                TotalSuccessPercent = 70,
+                TotalFailurePercent = 20,
+                TotalEmptyPercent = 10
+            }
+        };
+        ShouldLoadCharts = true;
+        LoaderService.Hide();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (ShouldLoadCharts)
+        {
+            ShouldLoadCharts = false;
+            await JS.InvokeVoidAsync("LoadTopicStatsCharts", TopicStats);
+        }
+    }
+}
+
+

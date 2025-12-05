@@ -1,0 +1,54 @@
+﻿@page "/contacto"
+@layout MainLayout
+@inject AppConfig AppConfig
+@inject NavigationManager Navigation
+@inject LoaderService LoaderService
+@inject ToastService ToastService
+@rendermode InteractiveServer
+
+<PageTitle>@AppConfig.ProjectName</PageTitle>
+
+<div id="contact">
+    <div class="left-content"></div>
+    <div class="right-content">
+        <div class="center-content">
+            <div class="form-group">
+                <CustomInput Type="text" @bind-Value="@Subject" Label="Asunto" Placeholder="Asunto" Required="true" Validate="FormSubmitted" />
+            </div>
+            <div class="form-group">
+                <CustomInput Type="textarea" @bind-Value="@Message" Label="Mensaje" Placeholder="Describe tu consulta o incidencia..." Required="true" Validate="FormSubmitted" />
+            </div>
+            <div class="form-group">
+                <CustomButton OnClick="SendForm" Text="Enviar" Class="btn-send" />
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    public string? Subject { get; set; }
+    public string? Message { get; set; }
+    public bool FormSubmitted { get; set; } = false;
+
+    protected override void OnInitialized()
+    {
+        LoaderService.Hide();
+    }
+
+    void SendForm()
+    {
+        FormSubmitted = true;
+        if (string.IsNullOrEmpty(Subject) || string.IsNullOrEmpty(Message))
+        {
+            ToastService.ShowToast(ToastLevel.Warning, "Complete todos los campos obligatorios para continuar");
+        }
+        else
+        {
+            LoaderService.Show();
+            ToastService.ShowToast(ToastLevel.Success, "Mensaje enviado correctamente"); 
+            LoaderService.Hide();
+        }
+    }
+}
+
+

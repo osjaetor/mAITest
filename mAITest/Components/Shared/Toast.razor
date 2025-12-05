@@ -1,0 +1,66 @@
+﻿@inject ToastService ToastService
+@rendermode InteractiveServer
+
+@if (IsVisible)
+{
+    <div class="@ToastCss">
+        <img @onclick="HideToast" src="./images/MAITestElements_close.svg" class="close-icon" />
+        <div class="content">
+            <div class="icon-content">
+                <div class="icon"></div>
+            </div>
+            <div class="message-content">
+                <span>@Message</span>
+            </div>
+        </div>
+       @*  <div class="actions">
+            <CustomButton Text="Cerrar" OnClick="HideToast" Class="btn-close-toast" />
+        </div> *@
+    </div>
+}
+
+@code {
+    private bool IsVisible { get; set; }
+    private string? Message { get; set; }
+    private string? ToastCss { get; set; }
+
+    protected override void OnInitialized()
+    {
+        ToastService.OnShow += ShowToast;
+        ToastService.OnHide += HideToast;
+    }
+
+    private async void ShowToast(ToastLevel level, string message)
+    {
+        Message = message;
+        ToastCss = $"toast show {GetCssClass(level)}";
+        IsVisible = true;
+        InvokeAsync(StateHasChanged);
+        await Task.Delay(5000);
+        HideToast();
+    }
+
+    private void HideToast()
+    {
+        IsVisible = false;
+        InvokeAsync(StateHasChanged);
+    }
+
+    private string GetCssClass(ToastLevel level)
+    {
+        return level switch
+        {
+            ToastLevel.Info => "toast-info",
+            ToastLevel.Success => "toast-success",
+            ToastLevel.Warning => "toast-warning",
+            ToastLevel.Error => "toast-error",
+            _ => "toast-info",
+        };
+    }
+
+    public void Dispose()
+    {
+        ToastService.OnShow -= ShowToast;
+        ToastService.OnHide -= HideToast;
+    }
+}

@@ -1,0 +1,210 @@
+﻿@page "/test/{TestID:int}"
+@layout MainLayout
+@inject AppConfig AppConfig
+@inject NavigationManager Navigation
+@inject LoaderService LoaderService
+@inject ToastService ToastService
+@inject IJSRuntime JS
+@rendermode InteractiveServer
+
+<PageTitle>@AppConfig.ProjectName</PageTitle>
+
+<div id="test">
+    @if (SectionActive == 1)
+    {
+        <section class="question-section">
+            <TestQuestion Number="QuestionActive?.Number"
+                          Title="@QuestionActive?.Title"
+                          Answer="QuestionActive?.Answer"
+                          UserAnswer="QuestionActive?.UserAnswer"
+                          Checked="QuestionActive?.Checked"
+                          Options="QuestionActive?.Options"
+                          SelectOption="SelectOption" />
+            <div class="actions">
+                @if (QuestionActive?.UserAnswer > 0 && QuestionActive?.Checked == false)
+                {
+                    <CustomButton OnClick="CheckQuestion" Text="Comprobar respuesta" Class="btn-check-question" />
+                }
+                @if (QuestionActiveIndex > 0)
+                {
+                    <CustomButton OnClick="PrevQuestion" Text="Anterior" Class="btn-prev" Theme="style-2" />
+                }
+                @if (QuestionActiveIndex < GeneratedTest.Questions.Count - 1)
+                {
+                    <CustomButton OnClick="NextQuestion" Text="Siguiente" Class="btn-next" Theme="style-2" />
+                }
+                @if (QuestionActiveIndex == GeneratedTest.Questions.Count - 1)
+                {
+                    <CustomButton OnClick="ResultsTest" Text="Finalizar" Class="btn-end" />
+                }
+            </div>
+        </section>
+    }
+    else if (SectionActive == 2)
+    {
+        <section class="stats-section">
+            <div class="stats-content">
+                <div class="chart-content">
+                    <div id="chart1" class="chart"></div>
+                </div>
+                <div class="text-content">
+                    <span class="title">Has acertado 3 de 19 preguntas</span>
+                    <span class="subtitle">
+                        Lorem ipsum dolor sit amet, consectetuer
+                        adipiscing elit, sed diam nonummy nibh
+                    </span>
+                </div>
+            </div>
+            <div class="actions">
+                <CustomButton OnClick="NewTestSameTopic" Text="Nuevo test del mismo tema" />
+                <CustomButton OnClick="SearchNewTopic" Text="Buscar otro tema" Theme="style-2" />
+            </div>
+        </section>
+        <section class="results-section">
+            @foreach (var q in GeneratedTest.Questions)
+            {
+                <TestQuestion Number="q.Number"
+                              Title="@q.Title"
+                              Answer="q.Answer"
+                              UserAnswer="q.UserAnswer"
+                              Checked="q.Checked"
+                              Options="q.Options"
+                              SelectOption="SelectOption" />
+            }
+        </section>
+    }
+</div>
+
+@code {
+    [Parameter] public int? TestID { get; set; }
+
+    public Test GeneratedTest { get; set; } = new Test
+    {
+        TestID = 1,
+        Questions = new List<Question>
+        {
+            new Question
+            {
+                QuestionID = 101,
+                Number = 1,
+                Answer = 3,
+                Title = "¿Cuál es la capital de Francia?",
+                Options = new List<QuestionOption>
+                {
+                    new QuestionOption { QuestionOptionID = 1, Description = "Madrid" },
+                    new QuestionOption { QuestionOptionID = 2, Description = "Roma" },
+                    new QuestionOption { QuestionOptionID = 3, Description = "París" },
+                    new QuestionOption { QuestionOptionID = 4, Description = "Berlín" }
+                }
+            },
+            new Question
+            {
+                QuestionID = 102,
+                Number = 2,
+                Title = "¿Qué planeta es conocido como el planeta rojo?",
+                Answer = 7,
+                Options = new List<QuestionOption>
+                {
+                    new QuestionOption { QuestionOptionID = 5, Description = "Venus" },
+                    new QuestionOption { QuestionOptionID = 6, Description = "Júpiter" },
+                    new QuestionOption { QuestionOptionID = 7, Description = "Marte" },
+                    new QuestionOption { QuestionOptionID = 8, Description = "Saturno" }
+                }
+            },
+            new Question
+            {
+                QuestionID = 103,
+                Number = 3,
+                Title = "¿Cuál es el metal más ligero?",
+                Answer = 11,
+                Options = new List<QuestionOption>
+                {
+                    new QuestionOption { QuestionOptionID = 9, Description = "Hierro" },
+                    new QuestionOption { QuestionOptionID = 10, Description = "Aluminio" },
+                    new QuestionOption { QuestionOptionID = 11, Description = "Litio" },
+                    new QuestionOption { QuestionOptionID = 12, Description = "Titanio" }
+                }
+            }
+        }
+    };
+    public int SectionActive { get; set; } = 1;
+    public Question QuestionActive { get; set; }
+    public int QuestionActiveIndex { get; set; } = 0;
+
+    bool ShouldLoadCharts = false;
+
+    protected override void OnInitialized()
+    {
+        QuestionActive = GeneratedTest.Questions[QuestionActiveIndex];
+        LoaderService.Hide();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (ShouldLoadCharts)
+        {
+            ShouldLoadCharts = false;
+            await JS.InvokeVoidAsync("LoadResultsTestCharts");
+        }
+    }
+
+    void SelectOption(QuestionOption option)
+    {
+        if (!QuestionActive.Checked)
+        {
+            GeneratedTest.Questions[QuestionActiveIndex].UserAnswer = option.QuestionOptionID;
+            QuestionActive.UserAnswer = option.QuestionOptionID;
+        }
+    }
+
+    void PrevQuestion()
+    {
+        if (QuestionActiveIndex > 0)
+        {
+            QuestionActiveIndex--;
+            QuestionActive = GeneratedTest.Questions[QuestionActiveIndex];
+        }
+    }
+
+    void NextQuestion()
+    {
+        if (QuestionActiveIndex + 1 < GeneratedTest.Questions.Count)
+        {
+            QuestionActiveIndex++;
+            QuestionActive = GeneratedTest.Questions[QuestionActiveIndex];
+        }
+    }
+
+    void CheckQuestion()
+    {
+        QuestionActive.Checked = true; 
+    }
+
+    void ResultsTest()
+    {
+        LoaderService.Show();
+        foreach (var question in GeneratedTest.Questions)
+        {
+            question.Checked = true;
+        }
+        SectionActive = 2;
+        ShouldLoadCharts = true;
+        LoaderService.Hide();
+    }
+
+    void NewTestSameTopic()
+    {
+        LoaderService.Show();
+        SectionActive = 1;
+        QuestionActive = GeneratedTest.Questions[QuestionActiveIndex];
+        QuestionActiveIndex = 0;
+        LoaderService.Hide();
+    }
+
+    void SearchNewTopic()
+    {
+        Navigation.NavigateTo("/inicio");
+    }
+}
+
+

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 59 59">
+  <!-- Generator: Adobe Illustrator 29.8.2, SVG Export Plug-In . SVG Version: 2.1.1 Build 3)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #eeefef;
+      }
+
+      .st1 {
+        fill: #3a85be;
+      }
+    </style>
+  </defs>
+  <circle class="st1" cx="29.5" cy="29.5" r="29.5"/>
+  <path class="st0" d="M42.97,32.41v9.96h-5.77v-9.29c0-2.33-.83-3.93-2.92-3.93-1.6,0-2.54,1.07-2.96,2.11-.15.37-.19.89-.19,1.41v9.7h-5.77s.08-15.74,0-17.37h5.77v2.46s-.03.04-.04.06h.04v-.06c.77-1.18,2.14-2.87,5.2-2.87,3.8,0,6.65,2.48,6.65,7.82h0ZM19.3,16.63c-1.98,0-3.27,1.3-3.27,3s1.25,3,3.19,3h.04c2.01,0,3.27-1.33,3.27-3-.04-1.7-1.25-3-3.23-3h0ZM16.38,42.37h5.77v-17.37h-5.77v17.37Z"/>
+</svg>

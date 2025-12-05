@@ -1,0 +1,97 @@
+﻿@rendermode InteractiveServer
+@inject AppConfig AppConfig
+@inject NavigationManager Navigation
+@inject LoaderService LoaderService
+
+<header id="header">
+    <div class="left-content">
+        <img src="./images/MAITestElements_WhiteLogo.svg" class="logo" alt="logo" />
+    </div>
+    <div class="right-content">
+        <ul class="nav-menu">
+            <li>
+                <NavLink href="/inicio" Match="NavLinkMatch.All">
+                    <span>Inicio</span>
+                </NavLink>
+            </li>
+            <li>
+                <NavLink href="/historial" Match="NavLinkMatch.All">
+                    <span>Historial</span>
+                </NavLink>
+            </li>
+            <li>
+                <NavLink href="/mis-estadisticas" Match="NavLinkMatch.All">
+                    <span>Mis estadísticas</span>
+                </NavLink>
+            </li>
+            <li>
+                <NavLink href="/contacto" Match="NavLinkMatch.All">
+                    <span>Contacto</span>
+                </NavLink>
+            </li>
+        </ul>
+        <ul class="nav-icons">
+            @* <li>
+                <NavLink href="/ajustes">
+                    <img src="./images/MAITestElements_Settings.svg" alt="ajustes" />
+                </NavLink>
+            </li> *@
+            <li class="profile-wrapper" @onclick="ToggleProfileMenu">
+                <img src="./images/MAITestElements_User.svg" alt="perfil" class="profile-icon" />
+                @if (IsProfileMenuOpen)
+                {
+                    <ul class="profile-dropdown">
+                        <li>
+                            <NavLink href="/perfil">
+                                <img src="./images/MAITestElements-VerPerfil.svg" class="dropdown-icon" />
+                                Ver perfil
+                            </NavLink>
+                        </li>
+                        <li>
+                            <NavLink href="/notificaciones">
+                                <img src="./images/MAITestElements_Notificaciones.svg" class="dropdown-icon" />
+                                Notificaciones
+                            </NavLink>
+                        </li>
+                        <li>
+                            <a href="#" @onclick="Logout">
+                                <img src="./images/MAITestElements_Logout.svg" class="dropdown-icon" />
+                                Cerrar sesión
+                            </a>
+                        </li>
+                    </ul>
+                }
+            </li>
+        </ul>
+    </div>
+</header>
+
+@code {
+    private bool IsProfileMenuOpen = false;
+
+    protected override void OnInitialized()
+    {
+        Navigation.LocationChanged += OnLocationChanged;
+    }
+
+    private void OnLocationChanged(object sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e)
+    {
+        LoaderService.Show();
+        StateHasChanged();
+    }
+
+    public void Logout()
+    {
+        Navigation.NavigateTo("/");
+    }
+
+    private void ToggleProfileMenu()
+    {
+        IsProfileMenuOpen = !IsProfileMenuOpen;
+    }
+
+    public void Dispose()
+    {
+        Navigation.LocationChanged -= OnLocationChanged;
+    }
+}

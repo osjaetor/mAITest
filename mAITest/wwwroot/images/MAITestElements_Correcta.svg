@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_1" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 27.74 27.74">
+  <!-- Generator: Adobe Illustrator 29.8.2, SVG Export Plug-In . SVG Version: 2.1.1 Build 3)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: none;
+        stroke-linecap: square;
+        stroke-linejoin: round;
+        stroke-width: 2px;
+      }
+
+      .st0, .st1 {
+        stroke: #14efb0;
+      }
+
+      .st1 {
+        fill: #e4f9f0;
+        stroke-miterlimit: 10;
+      }
+    </style>
+  </defs>
+  <circle class="st1" cx="13.87" cy="13.87" r="13.37"/>
+  <polyline class="st0" points="9.12 14.77 11.68 17.34 18.62 10.4"/>
+</svg>

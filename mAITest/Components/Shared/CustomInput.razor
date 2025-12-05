@@ -1,0 +1,212 @@
+﻿@inject IJSRuntime JS
+
+<div class="input @GetErrorClass()">
+    @if (!string.IsNullOrEmpty(Label))
+    {
+        <label>@Label</label>
+    }
+
+    @if (Type == "textarea")
+    {
+        <textarea id="@Id"
+                  class="@($"{CustomClass} {GetErrorClass()}")"
+                  style="@CustomStyles"
+                  placeholder="@Placeholder"
+                  maxlength="@MaxLength"
+                  @oninput="OnInputChanged"
+                  readonly="@Disabled">@Value</textarea>
+    }
+    else if (Type == "select")
+    {
+        <select id="@Id"
+                class="@($"{CustomClass} {(string.IsNullOrEmpty(Value) ? "placeholder" : "")} {GetErrorClass()}")"
+                style="@CustomStyles"
+                @onchange="OnInputChanged"
+                disabled="@Disabled">
+            <option value="">@(Placeholder ?? "Seleccione una opción")</option>
+            @if (Data != null)
+            {
+                @foreach (var item in Data)
+                {
+                    <option value="@item.Value" selected="@(item.Value == Value)">
+                        @item.Name
+                    </option>
+                }
+            }
+        </select>
+    }
+    else if (Type == "date" || Type == "datetime-local")
+    {
+        <input id="@Id" 
+               type="@Type"
+               class="@($"{CustomClass}")"
+               style="@CustomStyles"
+               value="@GetDateString()"
+               @oninput="OnDateChanged"
+               readonly="@Disabled" />
+    }
+    else if (Type == "autocomplete")
+    {
+        <input id="@Id"
+               type="text"
+               class="@($"{CustomClass}")"
+               style="@CustomStyles"
+               placeholder="@Placeholder"
+               maxlength="@MaxLength"
+               value="@Value"
+               readonly="@Disabled" />
+    }
+    else
+    {
+        <input id="@Id" 
+               type="@(Type == "password" && !IsPasswordVisible ? "password" : "text")"
+               class="@($"{CustomClass} {GetErrorClass()}")"
+               style="@CustomStyles"
+               placeholder="@Placeholder"
+               maxlength="@MaxLength"
+               value="@Value"
+               @oninput="OnInputChanged"
+               readonly="@Disabled" />
+
+        @if (Type == "password")
+        {
+            <button type="button"
+                    @onclick="TogglePasswordVisibility"
+                    class="icon-password">
+                <img src="@(IsPasswordVisible ? "images/MAITEstElements_ocultar.svg" : "images/MAITEstElements_ver.svg")" />
+            </button>
+        }
+        else if (!string.IsNullOrEmpty(Icon))
+        {
+            <img src="@IconURL" class="icon-input" />
+        }
+    }
+</div>
+
+@code {
+
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public string? Value { get; set; }
+    [Parameter] public DateTime? Date { get; set; }
+    [Parameter] public string? Type { get; set; }
+    [Parameter] public string? Placeholder { get; set; }
+    [Parameter] public string? CustomClass { get; set; }
+    [Parameter] public string? CustomStyles { get; set; }
+    [Parameter] public string? Icon { get; set; }
+    [Parameter] public int? MaxLength { get; set; }
+    [Parameter] public List<SelectData>? Data { get; set; }
+    [Parameter] public bool Disabled { get; set; } = false;
+    [Parameter] public bool Required { get; set; } = false;
+    [Parameter] public bool Validate { get; set; } = false;
+
+    [Parameter] public EventCallback<string?> ValueChanged { get; set; }
+    [Parameter] public EventCallback<DateTime?> DateChanged { get; set; }
+    [Parameter] public Func<string?, bool>? CustomValidation { get; set; }
+
+    private string Id { get; set; } = $"input-{Guid.NewGuid().ToString("N")}";
+    private string path = "./images/";
+    private string IconURL { get; set; } = "";
+    private bool IsPasswordVisible { get; set; } = false;
+    private bool HasError { get; set; } = false; 
+    private DotNetObjectReference<CustomInput>? objRef;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender )
+        {
+            if (Type == "select")
+            {
+                await JS.InvokeVoidAsync("InitChoices", Id, new
+                {
+                    searchEnabled = false,
+                    itemSelectText = ""
+                });
+            } else if(Type == "autocomplete")
+            {
+                objRef = DotNetObjectReference.Create(this);
+
+                await JS.InvokeVoidAsync("InitAutoComplete", Id, objRef, new
+                {
+                    placeHolder = Placeholder,
+                    data = Data?.Select(x => x.Name).ToList() 
+                });
+            }
+        } 
+    }
+
+    protected override void OnInitialized()
+    {
+        if (!string.IsNullOrWhiteSpace(Icon))
+        {
+            switch (Icon)
+            {
+                case "search":
+                    IconURL = path + "search.svg";
+                    break;
+                default:
+                    IconURL = "";
+                    break;
+            }
+        }
+    }
+
+    private string GetErrorClass()
+    {
+        if (Validate)
+        {
+            if (CustomValidation != null)
+            {
+                HasError = !CustomValidation.Invoke(Value);
+            }
+            else if (Required)
+            {
+                if (Type == "date" || Type == "datetime-local")
+                {
+                    HasError = !Date.HasValue;
+                }
+                else
+                {
+                    HasError = string.IsNullOrEmpty(Value);
+                }
+            }
+        }
+        else
+        {
+            HasError = false;
+        }
+
+        return HasError ? "required" : "";
+    }
+
+    private async Task OnInputChanged(ChangeEventArgs e)
+    {
+        Value = e.Value?.ToString();
+        await ValueChanged.InvokeAsync(Value);
+    }
+
+    private async Task OnDateChanged(ChangeEventArgs e)
+    {
+        if (DateTime.TryParse(e.Value?.ToString(), out var newDate))
+        {
+            Date = newDate;
+            await DateChanged.InvokeAsync(Date);
+        }
+    }
+
+    private string GetDateString()
+    {
+        return Date.HasValue ? Date.Value.ToString(Type == "date" ? "yyyy-MM-dd" : "yyyy-MM-ddTHH:mm") : "";
+    }
+
+    private void TogglePasswordVisibility()
+    {
+        IsPasswordVisible = !IsPasswordVisible;
+    }
+
+    [JSInvokable]
+    public async Task OnAutoCompleteSelected(string value)
+    {
+        Value = value;
+        await ValueChanged.InvokeAsync(Value);
+    }
+}

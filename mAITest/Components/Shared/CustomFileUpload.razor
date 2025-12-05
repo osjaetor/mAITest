@@ -1,0 +1,77 @@
+﻿@inject IJSRuntime JS
+
+<div class="file-upload-content"
+     @ref="_dropZone"
+     @onclick="TriggerFileInput">
+    <p>@(UploadedFileName ?? "Haz clic o arrastra un archivo aquí")</p>
+    @if (!string.IsNullOrEmpty(UploadError))
+    {
+        <div class="error-message">@UploadError</div>
+    }
+    <InputFile @ref="_inputFileRef"
+               id="hiddenFileInput"
+               class="hidden"
+               accept=".csv"
+               OnChange="HandleInputFile"
+    @onclick:stopPropagation />
+</div>
+
+@code {
+    [Parameter] public IBrowserFile? UploadedFile { get; set; }
+    [Parameter] public EventCallback<IBrowserFile?> UploadedFileChanged { get; set; }
+
+    private InputFile? _inputFileRef;
+    private ElementReference _dropZone;
+    private string? UploadedFileName;
+    private string? UploadError;
+    private readonly string[] AllowedExtensions = [".csv"];
+    private readonly string[] AllowedMimeTypes = ["text/csv"];
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await JS.InvokeVoidAsync("setupDropZone", _dropZone, DotNetObjectReference.Create(this));
+        }
+    }
+
+    private async Task TriggerFileInput()
+    {
+        await JS.InvokeVoidAsync("triggerClick", _inputFileRef);
+    }
+
+    [JSInvokable]
+    public Task ReceiveDroppedFile() => Task.CompletedTask;
+
+    private async Task HandleInputFile(InputFileChangeEventArgs e)
+    {
+        var file = e.File;
+        var ext = Path.GetExtension(file.Name).ToLowerInvariant();
+        var mime = file.ContentType.ToLowerInvariant();
+
+        if (!AllowedExtensions.Contains(ext) || !AllowedMimeTypes.Contains(mime))
+        {
+            UploadError = "Tipo de archivo no permitido. Solo se acepta .csv.";
+            UploadedFile = null;
+            UploadedFileName = null;
+            await UploadedFileChanged.InvokeAsync(null);
+            StateHasChanged();
+            return;
+        }
+
+        if (file.Size > 5 * 1024 * 1024)
+        {
+            UploadError = "El archivo excede el tamaño máximo de 5 MB.";
+            UploadedFile = null;
+            UploadedFileName = null;
+            await UploadedFileChanged.InvokeAsync(null);
+            return;
+        }
+
+        UploadedFile = file;
+        UploadedFileName = file.Name;
+        UploadError = null;
+
+        await UploadedFileChanged.InvokeAsync(file);
+    }
+}

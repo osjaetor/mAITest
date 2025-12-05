@@ -1,0 +1,58 @@
+﻿
+<button type="@Type" @onclick="OnClick" class="@Class @Theme custom-button" styles="@Styles">
+    <span>@Text</span>
+    @if (!string.IsNullOrWhiteSpace(IconURL))
+    {
+        <img src="@IconURL" class="@IconPosition" />
+    }
+</button>
+ 
+@code {
+    [Parameter] public string Text { get; set; } = "";
+    [Parameter] public string? Styles { get; set; }
+    [Parameter] public string? Class { get; set; }
+    [Parameter] public string? Icon { get; set; }
+    [Parameter] public string? IconPosition { get; set; } = "right";
+    [Parameter] public string? IconURL { get; set; }
+    [Parameter] public string? Theme { get; set; } = "style-1";
+    [Parameter] public string? Type { get; set; } = "button";
+    [Parameter, EditorRequired] public EventCallback OnClick { get; set; }
+    string path = "./images/";
+
+    protected override void OnInitialized()
+    {
+        if (!string.IsNullOrWhiteSpace(Icon))
+        {
+            switch (Icon)
+            {
+                case "arrow-right":
+                    IconURL = path + "arrow-right.svg";
+                    break;
+                case "arrow-left":
+                    IconURL = path + "arrow-left.svg";
+                    break;
+                case "eye":
+                    IconURL = path + "eye-on.svg";
+                    break;
+                case "edit":
+                    IconURL = path + "edit.svg";
+                    break;
+                case "edit-off":
+                    IconURL = path + "edit-off.svg";
+                    break;
+                case "delete-off":
+                    IconURL = path + "delete-off.svg";
+                    break;
+                case "save":
+                    IconURL = path + "download.svg";
+                    break;
+                case "back":
+                    IconURL = path + "back.svg";
+                    break;
+                default:
+                    IconURL = "";
+                    break;
+            }
+        }
+    }
+}

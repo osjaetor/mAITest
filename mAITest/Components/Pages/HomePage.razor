@@ -1,0 +1,105 @@
+﻿@page "/inicio"
+@layout MainLayout
+@inject AppConfig AppConfig
+@inject NavigationManager Navigation
+@inject LoaderService LoaderService
+@inject ToastService ToastService
+@rendermode InteractiveServer
+
+<PageTitle>@AppConfig.ProjectName</PageTitle>
+
+<div id="home">
+    <div class="left-content">
+        <span class="description">
+            Escribe el tema <span class="highlight">específico</span> que necesitas estudiar (por ejemplo historia, matemáticas, derecho) y se generaran preguntas para
+            practicar o <span class="highlight">despliega</span> para ver opciónes.
+        </span>
+    </div>
+    <div class="right-content">
+        <div class="form">
+            <div class="form-group">
+                <CustomInput Type="autocomplete"
+                             @bind-Value="@Topic"
+                             Data="TopicOptions"
+                             Label="Tema"
+                             Placeholder="Escribe para buscar opciones"
+                             Required="true"
+                             Validate="FormSubmitted" />
+            </div>
+            <div class="form-group">
+                <CustomInput Type="select"
+                             @bind-Value="@QuestionsQuantity"
+                             Data="QuantityOptions"
+                             Label="Cantidad de preguntas"
+                             Required="true"
+                             Validate="FormSubmitted" />
+            </div>
+            <div class="form-group right-align">
+                <CustomButton OnClick="SendForm" Text="Buscar" Class="btn-send" />
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    public string? Topic { get; set; }
+    public string? QuestionsQuantity { get; set; } = "5";
+    public List<SelectData> QuantityOptions { get; set; } = new List<SelectData>();
+    public List<SelectData> TopicOptions { get; set; } = new List<SelectData>();
+    public bool FormSubmitted { get; set; } = false;
+
+    protected override void OnInitialized()
+    {
+        for (int i = 1; i <= 20; i++)
+        {
+            TopicOptions.Add(new SelectData { Value = i.ToString(), Name = $"Tema {i}" });
+        }
+        QuantityOptions = new List<SelectData>
+        {
+            new SelectData()
+            {
+                Value= "5",
+                Name= "5"
+            }, new SelectData()
+            {
+                Value= "10",
+                Name= "10"
+            },new SelectData()
+            {
+                Value= "25",
+                Name= "25"
+            },new SelectData()
+            {
+                Value= "50",
+                Name= "50"
+            },new SelectData()
+            {
+                Value= "75",
+                Name= "75"
+            },new SelectData()
+            {
+                Value= "100",
+                Name= "100"
+            },
+        };
+        LoaderService.Hide();
+    }
+
+
+    void SendForm()
+    {
+        FormSubmitted = true;
+        if (string.IsNullOrEmpty(Topic) || string.IsNullOrEmpty(QuestionsQuantity))
+        {
+            ToastService.ShowToast(ToastLevel.Warning, "Complete todos los campos obligatorios para continuar");
+        }
+        else
+        {
+            LoaderService.Show();
+            Navigation.NavigateTo("/test/1");
+        }
+    }
+
+}
+
+
