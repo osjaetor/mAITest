@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("mAITest")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cb96624e84dea9cf0059f71faf075082b0e260e0")]
 [assembly: System.Reflection.AssemblyProductAttribute("mAITest")]
 [assembly: System.Reflection.AssemblyTitleAttribute("mAITest")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
