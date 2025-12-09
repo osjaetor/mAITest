@@ -22,8 +22,11 @@ wwwroot\fonts\Gotham\Gotham-Book.ttf
 wwwroot\fonts\Gotham\Gotham-Light.ttf
 wwwroot\fonts\Gotham\Gotham-Medium.ttf
 wwwroot\fonts\Gotham\Gotham-Regular.ttf
-wwwroot\images\favicon.jpg
-wwwroot\images\MAITestElements-errorIlus.png
+wwwroot\images\favicon.ico
+wwwroot\images\MAITestElements-2_notification-desselect.svg
+wwwroot\images\MAITestElements-2_notification-select.svg
+wwwroot\images\MAITestElements-2_notifications-off.svg
+wwwroot\images\MAITestElements-2_notifications-on.svg
 wwwroot\images\MAITestElements-VerPerfil.svg
 wwwroot\images\MAITestElements_adjuntos.svg
 wwwroot\images\MAITestElements_alertError.svg
@@ -38,10 +41,11 @@ wwwroot\images\MAITestElements_Colorlogo.svg
 wwwroot\images\MAITestElements_Correcta.svg
 wwwroot\images\MAITestElements_descargar-adjunto off.svg
 wwwroot\images\MAITestElements_descargar-adjunto.svg
-wwwroot\images\MAITestElements_doc-adjunto off.svg
+wwwroot\images\MAITestElements_doc-adjunto-off.svg
 wwwroot\images\MAITestElements_doc-adjunto.svg
-wwwroot\images\MAITestElements_eliminar-adjunto off.svg
+wwwroot\images\MAITestElements_eliminar-adjunto-off.svg
 wwwroot\images\MAITestElements_eliminar-adjunto.svg
+wwwroot\images\MAITestElements_ErrorIlustration.svg
 wwwroot\images\MAITestElements_Facebook.svg
 wwwroot\images\MAITestElements_Fecha.svg
 wwwroot\images\MAITestElements_Google.svg
@@ -53,6 +57,8 @@ wwwroot\images\MAITestElements_Incorrecta.svg
 wwwroot\images\MAITestElements_Instagram.svg
 wwwroot\images\MAITestElements_Linkedin.svg
 wwwroot\images\MAITestElements_Login.jpg
+wwwroot\images\MAITestElements_LogoAzul.svg
+wwwroot\images\MAITestElements_logoBlack.svg
 wwwroot\images\MAITestElements_LogoParaEstadistica.svg
 wwwroot\images\MAITestElements_Logout.svg
 wwwroot\images\MAITestElements_Notificaciones.svg
@@ -72,7 +78,6 @@ wwwroot\images\MAITestElements_ver.svg
 wwwroot\images\MAITestElements_WhiteLogo.svg
 wwwroot\js\autoComplete.min.js
 wwwroot\js\choices.min.js
-wwwroot\js\common.js
 wwwroot\js\echarts.min.js
 wwwroot\js\lottie.js
 wwwroot\less\fonts.less
@@ -123,15 +128,23 @@ wwwroot\lib\bootstrap\dist\js\bootstrap.js.map
 wwwroot\lib\bootstrap\dist\js\bootstrap.min.js
 wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map
 wwwroot\lotties\LoaderMAITest-2.json
+wwwroot\js\common.js
 Components\Layout\ReconnectModal.razor.js
 C:\Users\kween\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.0\build\..\_framework\blazor.web.js
 C:\Users\kween\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.0\build\..\_framework\blazor.server.js
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\css\autoComplete\autoComplete.css
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\css\autoComplete\images\search.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\css\choices.min.css
+C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\css\theme.css
+C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\css\theme.min.css
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\fonts\Gotham\Gotham-Black.otf
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\fonts\Gotham\Gotham-Bold.otf
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\fonts\Gotham\Gotham-Book.otf
+C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\favicon.ico
+C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements-2_notification-desselect.svg
+C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements-2_notification-select.svg
+C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements-2_notifications-off.svg
+C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements-2_notifications-on.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements-VerPerfil.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_adjuntos.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_alertError.svg
@@ -146,10 +159,11 @@ C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_C
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_Correcta.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_descargar-adjunto off.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_descargar-adjunto.svg
-C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_doc-adjunto off.svg
+C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_doc-adjunto-off.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_doc-adjunto.svg
-C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_eliminar-adjunto off.svg
+C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_eliminar-adjunto-off.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_eliminar-adjunto.svg
+C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_ErrorIlustration.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_Facebook.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_Fecha.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_Google.svg
@@ -157,6 +171,8 @@ C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_i
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_Incorrecta.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_Instagram.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_Linkedin.svg
+C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_LogoAzul.svg
+C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_logoBlack.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_LogoParaEstadistica.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_Logout.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_Notificaciones.svg
@@ -176,7 +192,6 @@ C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_v
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\images\MAITestElements_WhiteLogo.svg
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\js\autoComplete.min.js
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\js\choices.min.js
-C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\js\common.js
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\js\echarts.min.js
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\js\lottie.js
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
@@ -227,5 +242,4 @@ C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\lotties\LoaderMAITest-2.
 C:\Users\kween\Documents\GitHub\mAITest\mAITest\Components\Layout\ReconnectModal.razor.js
 C:\Users\kween\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.0\_framework\blazor.web.js
 C:\Users\kween\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.0\_framework\blazor.server.js
-C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\css\theme.css
-C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\css\theme.min.css
+C:\Users\kween\Documents\GitHub\mAITest\mAITest\wwwroot\js\common.js

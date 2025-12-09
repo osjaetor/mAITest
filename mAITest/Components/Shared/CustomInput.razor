@@ -1,9 +1,9 @@
 ﻿@inject IJSRuntime JS
 
-<div class="input @GetErrorClass()">
-    @if (!string.IsNullOrEmpty(Label))
+<div class="input input-@Type @GetErrorClass() ">
+    @if (!string.IsNullOrEmpty(Label) && Type != "checkbox")
     {
-        <label>@Label</label>
+        <label for="@Id">@Label</label>
     }
 
     @if (Type == "textarea")
@@ -56,6 +56,21 @@
                value="@Value"
                readonly="@Disabled" />
     }
+    else if (Type == "checkbox")
+    {
+        <input id="@Id"
+               type="checkbox"
+               class="@($"{CustomClass} {GetErrorClass()}")"
+               style="@CustomStyles"
+               checked="@(BoolValue == true)"
+               @onchange="OnCheckboxChanged"
+               disabled="@Disabled" />
+
+        @if (!string.IsNullOrEmpty(Label))
+        {
+            <label for="@Id">@Label</label>
+        }
+    }
     else
     {
         <input id="@Id" 
@@ -88,6 +103,7 @@
     [Parameter] public string? Label { get; set; }
     [Parameter] public string? Value { get; set; }
     [Parameter] public DateTime? Date { get; set; }
+    [Parameter] public bool BoolValue { get; set; }
     [Parameter] public string? Type { get; set; }
     [Parameter] public string? Placeholder { get; set; }
     [Parameter] public string? CustomClass { get; set; }
@@ -101,6 +117,7 @@
 
     [Parameter] public EventCallback<string?> ValueChanged { get; set; }
     [Parameter] public EventCallback<DateTime?> DateChanged { get; set; }
+    [Parameter] public EventCallback<bool> BoolValueChanged { get; set; }
     [Parameter] public Func<string?, bool>? CustomValidation { get; set; }
 
     private string Id { get; set; } = $"input-{Guid.NewGuid().ToString("N")}";
@@ -164,6 +181,10 @@
                 {
                     HasError = !Date.HasValue;
                 }
+                else if (Type == "checkbox")
+                {
+                    HasError = Required && BoolValue != true;
+                }
                 else
                 {
                     HasError = string.IsNullOrEmpty(Value);
@@ -191,6 +212,14 @@
             Date = newDate;
             await DateChanged.InvokeAsync(Date);
         }
+    }
+
+    private async Task OnCheckboxChanged(ChangeEventArgs e)
+    {
+        bool isChecked = e.Value is bool b && b;
+        BoolValue = isChecked;
+
+        await BoolValueChanged.InvokeAsync(BoolValue);
     }
 
     private string GetDateString()

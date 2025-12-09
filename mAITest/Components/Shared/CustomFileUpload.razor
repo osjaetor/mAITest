@@ -1,77 +1,139 @@
 ﻿@inject IJSRuntime JS
 
-<div class="file-upload-content"
-     @ref="_dropZone"
-     @onclick="TriggerFileInput">
-    <p>@(UploadedFileName ?? "Haz clic o arrastra un archivo aquí")</p>
-    @if (!string.IsNullOrEmpty(UploadError))
-    {
-        <div class="error-message">@UploadError</div>
-    }
-    <InputFile @ref="_inputFileRef"
-               id="hiddenFileInput"
-               class="hidden"
-               accept=".csv"
-               OnChange="HandleInputFile"
-    @onclick:stopPropagation />
+<div class="file-upload">
+    <div class="file-upload-content" @ref="_dropZone">
+        <div class="attach-header @(UploadedFiles?.Any() == true ? "style-2" : "")">
+            <img src="./images/MAITestElements_adjuntos.svg" />
+            @if (!string.IsNullOrEmpty(Label))
+            {
+                <span>@Label</span>
+            }
+            else
+            {
+                <span>Adjuntar archivos</span>
+            }
+            @if (UploadedFiles?.Any() == true)
+            {
+                <span class="file-count">(@UploadedFiles.Count)</span>
+            }
+        </div>
+        <div class="attach-content" @onclick="TriggerFileInput">
+            @if (UploadedFiles?.Any() == true)
+            {
+                <ul class="file-list">
+                    @foreach (var file in UploadedFiles)
+                    {
+                        <li class="file-item">
+                            <div class="file-icon"></div>
+                            <span class="file-name">@file.Name</span>
+                            <span class="file-size">@FormatFileSize(file.Size)</span>
+                            <button type="button" class="btn-remove-file" @onclick="() => RemoveFile(file)" @onclick:stopPropagation />
+                        </li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <span class="empty-message">Para adjuntar suelta aquí tus archivos o haz clic</span>
+            }
+            @if (!string.IsNullOrEmpty(UploadError))
+            {
+                <div class="error-message">@UploadError</div>
+            }
+        </div>
+        <InputFile @ref="_inputFileRef"
+                   id="hiddenFileInput"
+                   class="hidden"
+                   multiple
+                   accept="@AcceptedFileTypes"
+                   OnChange="HandleInputFiles"
+                   @onclick:stopPropagation />
+    </div>
 </div>
 
 @code {
-    [Parameter] public IBrowserFile? UploadedFile { get; set; }
-    [Parameter] public EventCallback<IBrowserFile?> UploadedFileChanged { get; set; }
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public List<IBrowserFile>? UploadedFiles { get; set; } = new();
+    [Parameter] public EventCallback<List<IBrowserFile>?> UploadedFilesChanged { get; set; }
+
+    [Parameter] public string[]? AllowedExtensions { get; set; } = new[] { ".pdf" };
+    [Parameter] public string[]? AllowedMimeTypes { get; set; } = new[] { "application/pdf" };
+    [Parameter] public long MaxFileSize { get; set; } = 5 * 1024 * 1024; //5MB
 
     private InputFile? _inputFileRef;
     private ElementReference _dropZone;
-    private string? UploadedFileName;
     private string? UploadError;
-    private readonly string[] AllowedExtensions = [".csv"];
-    private readonly string[] AllowedMimeTypes = ["text/csv"];
+
+    private string AcceptedFileTypes => AllowedExtensions != null
+        ? string.Join(",", AllowedExtensions)
+        : "*/*";
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender)
         {
-            await JS.InvokeVoidAsync("setupDropZone", _dropZone, DotNetObjectReference.Create(this));
+            await JS.InvokeVoidAsync("SetupDropZone", _dropZone, DotNetObjectReference.Create(this));
         }
     }
 
     private async Task TriggerFileInput()
     {
-        await JS.InvokeVoidAsync("triggerClick", _inputFileRef);
+        await JS.InvokeVoidAsync("TriggerClick", _inputFileRef);
     }
 
     [JSInvokable]
     public Task ReceiveDroppedFile() => Task.CompletedTask;
 
-    private async Task HandleInputFile(InputFileChangeEventArgs e)
+    private async Task HandleInputFiles(InputFileChangeEventArgs e)
     {
-        var file = e.File;
-        var ext = Path.GetExtension(file.Name).ToLowerInvariant();
-        var mime = file.ContentType.ToLowerInvariant();
-
-        if (!AllowedExtensions.Contains(ext) || !AllowedMimeTypes.Contains(mime))
-        {
-            UploadError = "Tipo de archivo no permitido. Solo se acepta .csv.";
-            UploadedFile = null;
-            UploadedFileName = null;
-            await UploadedFileChanged.InvokeAsync(null);
-            StateHasChanged();
-            return;
-        }
-
-        if (file.Size > 5 * 1024 * 1024)
-        {
-            UploadError = "El archivo excede el tamaño máximo de 5 MB.";
-            UploadedFile = null;
-            UploadedFileName = null;
-            await UploadedFileChanged.InvokeAsync(null);
-            return;
-        }
-
-        UploadedFile = file;
-        UploadedFileName = file.Name;
+        // Inicializa la lista si es null
+        var currentFiles = UploadedFiles ?? new List<IBrowserFile>();
         UploadError = null;
 
-        await UploadedFileChanged.InvokeAsync(file);
+        foreach (var file in e.GetMultipleFiles())
+        {
+            var ext = Path.GetExtension(file.Name).ToLowerInvariant();
+            var mime = file.ContentType.ToLowerInvariant();
+
+            if ((AllowedExtensions != null && !AllowedExtensions.Contains(ext)) ||
+                (AllowedMimeTypes != null && !AllowedMimeTypes.Contains(mime)))
+            {
+                UploadError += $"Archivo {file.Name} no permitido.\n";
+                continue;
+            }
+
+            if (file.Size > MaxFileSize)
+            {
+                UploadError += $"Archivo {file.Name} excede el tamaño máximo de {MaxFileSize / (1024 * 1024)} MB.\n";
+                continue;
+            }
+
+            // Evita agregar duplicados por nombre
+            if (!currentFiles.Any(f => f.Name == file.Name))
+            {
+                currentFiles.Add(file);
+            }
+        }
+
+        UploadedFiles = currentFiles;
+        await UploadedFilesChanged.InvokeAsync(currentFiles);
+    }
+
+    private async Task RemoveFile(IBrowserFile file)
+    {
+        if (UploadedFiles == null) return;
+
+        UploadedFiles.Remove(file);
+        await UploadedFilesChanged.InvokeAsync(UploadedFiles);
+        StateHasChanged();
+    }
+
+    private string FormatFileSize(long bytes)
+    {
+        if (bytes >= 1024 * 1024)
+            return $"{(bytes / (1024.0 * 1024.0)):0.##} MB";
+        if (bytes >= 1024)
+            return $"{(bytes / 1024.0):0.##} KB";
+        return $"{bytes} B";
     }
 }

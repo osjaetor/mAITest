@@ -6,7 +6,7 @@
 @inject ToastService ToastService
 @rendermode InteractiveServer
 
-<PageTitle>@AppConfig.ProjectName</PageTitle>
+<PageTitle>Contacto - @AppConfig.ProjectName</PageTitle>
 
 <div id="contact">
     <div class="left-content"></div>
@@ -19,6 +19,9 @@
                 <CustomInput Type="textarea" @bind-Value="@Message" Label="Mensaje" Placeholder="Describe tu consulta o incidencia..." Required="true" Validate="FormSubmitted" />
             </div>
             <div class="form-group">
+                <CustomFileUpload UploadedFiles="Files" />
+            </div>
+            <div class="form-group">
                 <CustomButton OnClick="SendForm" Text="Enviar" Class="btn-send" />
             </div>
         </div>
@@ -28,6 +31,7 @@
 @code {
     public string? Subject { get; set; }
     public string? Message { get; set; }
+    public List<IBrowserFile>? Files = new();
     public bool FormSubmitted { get; set; } = false;
 
     protected override void OnInitialized()
@@ -45,7 +49,7 @@
         else
         {
             LoaderService.Show();
-            ToastService.ShowToast(ToastLevel.Success, "Mensaje enviado correctamente"); 
+            ToastService.ShowToast(ToastLevel.Success, "Mensaje enviado correctamente");
             LoaderService.Hide();
         }
     }

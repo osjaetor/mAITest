@@ -1,10 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "pNhXqZp5Qjg=",
+  "dgSpecHash": "15+1nYCjv2I=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Usuario\\Desktop\\Darumacode\\Timely.app\\WS\\mAITest\\mAITest\\mAITest.csproj",
+  "projectFilePath": "C:\\Users\\kween\\Documents\\GitHub\\mAITest\\mAITest\\mAITest.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\Usuario\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.0\\microsoft.aspnetcore.app.internal.assets.10.0.0.nupkg.sha512"
+    "C:\\Users\\kween\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.0\\microsoft.aspnetcore.app.internal.assets.10.0.0.nupkg.sha512"
   ],
   "logs": []
 }

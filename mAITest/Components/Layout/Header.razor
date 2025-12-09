@@ -2,76 +2,189 @@
 @inject AppConfig AppConfig
 @inject NavigationManager Navigation
 @inject LoaderService LoaderService
+@inject IJSRuntime JS
 
-<header id="header">
+<header id="header" class="@Theme">
     <div class="left-content">
-        <img src="./images/MAITestElements_WhiteLogo.svg" class="logo" alt="logo" />
+        @if (@Theme == "style-1")
+        {
+            <img src="./images/MAITestElements_WhiteLogo.svg" class="logo" alt="logo" />
+        }
+        else if (@Theme == "style-2")
+        {
+            <img src="./images/MAITestElements_logoBlack.svg" class="logo" alt="logo" />
+        }
     </div>
     <div class="right-content">
-        <ul class="nav-menu">
-            <li>
-                <NavLink href="/inicio" Match="NavLinkMatch.All">
-                    <span>Inicio</span>
-                </NavLink>
-            </li>
-            <li>
-                <NavLink href="/historial" Match="NavLinkMatch.All">
-                    <span>Historial</span>
-                </NavLink>
-            </li>
-            <li>
-                <NavLink href="/mis-estadisticas" Match="NavLinkMatch.All">
-                    <span>Mis estadísticas</span>
-                </NavLink>
-            </li>
-            <li>
-                <NavLink href="/contacto" Match="NavLinkMatch.All">
-                    <span>Contacto</span>
-                </NavLink>
-            </li>
-        </ul>
-        <ul class="nav-icons">
-            @* <li>
+        @if (ShowMenu)
+        {
+            <ul class="nav-menu">
+                <li>
+                    <NavLink href="/inicio" Match="NavLinkMatch.All">
+                        <span>Inicio</span>
+                    </NavLink>
+                </li>
+                <li>
+                    <NavLink href="/historial" Match="NavLinkMatch.All">
+                        <span>Historial</span>
+                    </NavLink>
+                </li>
+                <li>
+                    <NavLink href="/mis-estadisticas" Match="NavLinkMatch.All">
+                        <span>Mis estadísticas</span>
+                    </NavLink>
+                </li>
+                <li>
+                    <NavLink href="/contacto" Match="NavLinkMatch.All">
+                        <span>Contacto</span>
+                    </NavLink>
+                </li>
+            </ul>
+        }
+        @if (ShowIconsMenu)
+        {
+            <ul class="nav-icons">
+                @* <li>
                 <NavLink href="/ajustes">
                     <img src="./images/MAITestElements_Settings.svg" alt="ajustes" />
                 </NavLink>
             </li> *@
-            <li class="profile-wrapper" @onclick="ToggleProfileMenu">
-                <img src="./images/MAITestElements_User.svg" alt="perfil" class="profile-icon" />
-                @if (IsProfileMenuOpen)
-                {
-                    <ul class="profile-dropdown">
-                        <li>
-                            <NavLink href="/perfil">
-                                <img src="./images/MAITestElements-VerPerfil.svg" class="dropdown-icon" />
-                                Ver perfil
-                            </NavLink>
-                        </li>
-                        <li>
-                            <NavLink href="/notificaciones">
-                                <img src="./images/MAITestElements_Notificaciones.svg" class="dropdown-icon" />
-                                Notificaciones
-                            </NavLink>
-                        </li>
-                        <li>
-                            <a href="#" @onclick="Logout">
-                                <img src="./images/MAITestElements_Logout.svg" class="dropdown-icon" />
-                                Cerrar sesión
-                            </a>
-                        </li>
-                    </ul>
-                }
-            </li>
-        </ul>
+                <li class="notifications-wrapper">
+                    <img src="./images/MAITestElements-2_notifications-on.svg" alt="notificaciones" class="notifications-icon" />
+                    @if (!IsNotificationsOpen)
+                    {
+                        <span class="total-notifications-outside">@(Notifications.Count(n => !n.Readed))</span>
+                    }
+                    @if (IsNotificationsOpen)
+                    {
+                        <div class="notifications">
+                            <div class="notifications-header">
+                                <div class="notifications-header-left">
+                                    <img src="./images/MAITestElements_Notificaciones.svg" />
+                                    <span class="notifications-text">Notificationes</span>
+                                    <span class="total-notifications">@(Notifications.Count(n => !n.Readed))</span>
+                                </div>
+                                <div class="notifications-header-right">
+                                    <span @onclick="OnClickMarkAllAsRead">Marcar todas como leídas</span>
+                                </div>
+                            </div>
+                            <div class="notifications-content">
+                                @foreach (var notification in Notifications)
+                                {
+                                    <div class="notification @(!notification.Readed ? "unreaded" : "")">
+                                        <div class="icon-content">
+                                            <img src="./images/MAITestElements_alertInfo.svg" />
+                                        </div>
+                                        <div class="details-content">
+                                            <span class="notification-date">@notification.NotificationDate.ToString("dd MMMM yyyy")</span>
+                                            <span class="notification-title">@notification.Title</span>
+                                            <span class="notification-description">@notification.Description</span>
+                                        </div>
+                                        <div class="status-content">
+                                            <div class="btn-read" @onclick="() => OnClickReadNotification(notification)"></div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                </li>
+                <li class="profile-wrapper">
+                    <img src="./images/MAITestElements_User.svg" alt="perfil" class="profile-icon" />
+                    @if (IsProfileMenuOpen)
+                    {
+                        <ul class="profile-dropdown">
+                            <li>
+                                <NavLink href="/perfil">
+                                    <img src="./images/MAITestElements-VerPerfil.svg" class="dropdown-icon" />
+                                    Ver perfil
+                                </NavLink>
+                            </li>
+                            <li>
+                                <a href="#" @onclick="Logout">
+                                    <img src="./images/MAITestElements_Logout.svg" class="dropdown-icon" />
+                                    Cerrar sesión
+                                </a>
+                            </li>
+                        </ul>
+                    }
+                </li>
+            </ul>
+        }
+        @if (ShowCloseButton)
+        {
+            <button class="btn-close-page" @onclick="OnClickClosePage">
+                <img src="./images/MAITestElements_close.svg" />
+            </button>
+        }
     </div>
 </header>
 
 @code {
+    [Parameter] public bool ShowMenu { get; set; } = true;
+    [Parameter] public bool ShowIconsMenu { get; set; } = true;
+    [Parameter] public bool ShowCloseButton { get; set; } = false;
+    [Parameter] public string Theme { get; set; } = "style-1";
+
+    public List<Notification> Notifications { get; set; } = new List<Notification>();
     private bool IsProfileMenuOpen = false;
+    private bool IsNotificationsOpen = false;
 
     protected override void OnInitialized()
     {
         Navigation.LocationChanged += OnLocationChanged;
+        Notifications = new List<Notification>
+        {
+            new Notification
+            {
+                NotificationID = 1,
+                NotificationDate = DateTime.Now.AddMinutes(-30),
+                Title = "Nuevo mensaje",
+                Description = "Tienes un nuevo mensaje de Juan.",
+                Readed = false
+            },
+            new Notification
+            {
+                NotificationID = 2,
+                NotificationDate = DateTime.Now.AddHours(-2),
+                Title = "Actualización de sistema",
+                Description = "El sistema se actualizará a las 10 PM.",
+                Readed = true
+            },
+            new Notification
+            {
+                NotificationID = 3,
+                NotificationDate = DateTime.Now.AddDays(-1),
+                Title = "Recordatorio",
+                Description = "No olvides enviar el reporte mensual.",
+                Readed = false
+            },
+            new Notification
+            {
+                NotificationID = 4,
+                NotificationDate = DateTime.Now.AddMinutes(-10),
+                Title = "Evento",
+                Description = "Tu evento 'Reunión de equipo' empieza en 15 minutos.",
+                Readed = false
+            },
+            new Notification
+            {
+                NotificationID = 5,
+                NotificationDate = DateTime.Now.AddDays(-3),
+                Title = "Alerta de seguridad",
+                Description = "Se detectó un inicio de sesión desde un nuevo dispositivo.",
+                Readed = true
+            }
+        };
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && ShowIconsMenu)
+        {
+            await JS.InvokeVoidAsync("RegisterOutsideClickProfileMenu", DotNetObjectReference.Create(this));
+            await JS.InvokeVoidAsync("RegisterOutsideClickNotifications", DotNetObjectReference.Create(this));
+        }
     }
 
     private void OnLocationChanged(object sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e)
@@ -80,14 +193,59 @@
         StateHasChanged();
     }
 
-    public void Logout()
+    private void Logout()
     {
         Navigation.NavigateTo("/");
     }
 
-    private void ToggleProfileMenu()
+
+    [JSInvokable]
+    public void OpenProfileMenu()
     {
-        IsProfileMenuOpen = !IsProfileMenuOpen;
+        IsProfileMenuOpen = true;
+        StateHasChanged();
+    }
+
+    [JSInvokable]
+    public void CloseProfileMenu()
+    {
+        IsProfileMenuOpen = false;
+        StateHasChanged();
+    }
+
+    private async void OnClickClosePage()
+    {
+        await JS.InvokeAsync<bool>("GoBack");
+    }
+
+    private void OnClickMarkAllAsRead()
+    {
+        foreach (var notification in Notifications)
+        {
+            notification.Readed = true;
+        }
+
+        StateHasChanged();
+    }
+
+    private void OnClickReadNotification(Notification notification)
+    {
+        notification.Readed = true;
+        StateHasChanged();
+    }
+
+    [JSInvokable]
+    public void OpenNotifications()
+    {
+        IsNotificationsOpen = true;
+        StateHasChanged();
+    }
+
+    [JSInvokable]
+    public void CloseNotifications()
+    {
+        IsNotificationsOpen = false;
+        StateHasChanged();
     }
 
     public void Dispose()

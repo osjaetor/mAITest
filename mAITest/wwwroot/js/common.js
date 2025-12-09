@@ -126,6 +126,58 @@ window.InitChoices = (selector, options) => {
     }
 }
 
+window.RegisterOutsideClickProfileMenu = (dotNetHelper) => {
+    const menuElement = document.querySelector('.profile-wrapper');
+    const icon = document.querySelector(".profile-icon");
+
+    icon.addEventListener("click", (event) => {
+        event.stopPropagation();
+
+        const isOpen = menuElement.classList.contains("open");
+
+        if (!isOpen) {
+            menuElement.classList.add("open");
+            dotNetHelper.invokeMethodAsync("OpenProfileMenu");
+        } else {
+            menuElement.classList.remove("open");
+            dotNetHelper.invokeMethodAsync("CloseProfileMenu");
+        }
+    });
+
+    document.addEventListener("click", (event) => {
+        if (!menuElement.contains(event.target)) {
+            menuElement.classList.remove("open");
+            dotNetHelper.invokeMethodAsync("CloseProfileMenu");
+        }
+    });
+};
+
+window.RegisterOutsideClickNotifications = (dotNetHelper) => {
+    const menuElement = document.querySelector('.notifications-wrapper');
+    const icon = document.querySelector(".notifications-icon");
+
+    icon.addEventListener("click", (event) => {
+        event.stopPropagation();
+
+        const isOpen = menuElement.classList.contains("open");
+
+        if (!isOpen) {
+            menuElement.classList.add("open");
+            dotNetHelper.invokeMethodAsync("OpenNotifications");
+        } else {
+            menuElement.classList.remove("open");
+            dotNetHelper.invokeMethodAsync("CloseNotifications");
+        }
+    });
+
+    document.addEventListener("click", (event) => {
+        if (!menuElement.contains(event.target)) {
+            menuElement.classList.remove("open");
+            dotNetHelper.invokeMethodAsync("CloseNotifications");
+        }
+    });
+};
+
 window.LoadResultsTestCharts = (data) => {
     echarts.registerTheme('theme', CHARTS_THEME);
 
@@ -164,9 +216,10 @@ window.LoadResultsTestCharts = (data) => {
                 radius: ['60%', '90%'],
                 emphasis: {
                     itemStyle: {
-                        
+
                     }
                 },
+                label: { show: false },
                 labelLine: {
                     show: false
                 },
@@ -181,7 +234,7 @@ window.LoadResultsTestCharts = (data) => {
                     {
                         type: 'image',
                         style: {
-                            image: './images/MAITestElements_icono_grafico.svg',   
+                            image: './images/MAITestElements_icono_grafico.svg',
                             width: 60
                         },
                         left: 'center',
@@ -238,6 +291,7 @@ window.LoadHistoryTestCharts = (data) => {
 
                         }
                     },
+                    label: { show: false },
                     labelLine: {
                         show: false
                     },
@@ -319,6 +373,7 @@ window.LoadTopicStatsCharts = (data) => {
 
                         }
                     },
+                    label: { show: false },
                     labelLine: {
                         show: false
                     },
@@ -353,3 +408,42 @@ window.LoadTopicStatsCharts = (data) => {
         charts.map(chart => chart.resize());
     });
 }
+
+window.GoBack = () => {
+    if (history.length > 1) {
+        history.back();
+        return true;
+    }
+    return false;
+}
+
+window.SetupDropZone = (dropZoneElement, dotNetHelper) => {
+    dropZoneElement.addEventListener('dragover', function (e) {
+        e.preventDefault();
+        dropZoneElement.classList.add('drag-over');
+    });
+
+    dropZoneElement.addEventListener('dragleave', function (e) {
+        e.preventDefault();
+        dropZoneElement.classList.remove('drag-over');
+    });
+
+    dropZoneElement.addEventListener('drop', function (e) {
+        e.preventDefault();
+        dropZoneElement.classList.remove('drag-over');
+
+        const fileInput = document.getElementById("hiddenFileInput");
+        if (e.dataTransfer.files.length > 0) {
+            fileInput.files = e.dataTransfer.files;
+            fileInput.dispatchEvent(new Event('change'));
+        }
+
+        dotNetHelper.invokeMethodAsync('ReceiveDroppedFile');
+    });
+};
+
+window.TriggerClick = (input) => {
+    if (input) {
+        input.element.click();
+    }
+};

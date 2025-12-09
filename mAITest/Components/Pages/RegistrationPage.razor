@@ -13,20 +13,28 @@
     <div class="form-content">
         <div class="center-content">
             <div class="logo-content">
-                <img class="logo" src="./images/MAITestElements_Colorlogo.svg" />
+                <img class="logo" src="./images/MAITestElements_LogoAzul.svg" />
                 <span class="title">Registro</span>
             </div>
             <div class="form-group">
-                <CustomInput Type="text" @bind-Value="@Email" Label="Correo electrónico" Placeholder="Correo electrónico" Required="true" Validate="FormSubmitted" />
+                <CustomInput Type="text" @bind-Value="@Email" Label="Correo electrónico*" Placeholder="Correo electrónico" Required="true" Validate="FormSubmitted" />
             </div>
             <div class="form-group">
-                <CustomInput Type="text" @bind-Value="@Username" Label="Nombre de Usuario" Placeholder="Nombre de Usuario" Required="true" Validate="FormSubmitted" />
+                <CustomInput Type="text" @bind-Value="@Username" Label="Nombre de Usuario*" Placeholder="Nombre de Usuario" Required="true" Validate="FormSubmitted" />
             </div>
             <div class="form-group">
-                <CustomInput Type="password" @bind-Value="@Password" Label="Contraseña" Placeholder="Contraseña" Required="true" Validate="FormSubmitted" />
+                <CustomInput Type="password" @bind-Value="@Password" Label="Contraseña*" Placeholder="Contraseña" Required="true" Validate="FormSubmitted" />
             </div>
             <div class="form-group">
-                <CustomInput Type="password" @bind-Value="@RepeatPassword" Label="Confirmar Contraseña" Placeholder="Confirmar Contraseña" Required="true" Validate="FormSubmitted" />
+                <CustomInput Type="password" @bind-Value="@RepeatPassword" Label="Confirmar Contraseña*" Placeholder="Confirmar Contraseña" Required="true" Validate="FormSubmitted" />
+            </div>
+            <div class="links">
+                <a href="/terminos-y-condiciones" target="_blank" class="link">Términos y Condiciones</a>
+                <a href="/politica-de-privacidad" target="_blank" class="link">Política de Privacidad</a>
+            </div>
+            <div class="form-group group-checkbox">
+                <CustomInput Type="checkbox" Label="Aceptar Términos y Condiciones*" @bind-BoolValue="@TermsAndConditions" Required="true" Validate="FormSubmitted" />
+                <CustomInput Type="checkbox" Label="Aceptar Política de Privacidad*" @bind-BoolValue="@PrivacyPolicy" Required="true" Validate="FormSubmitted" />
             </div>
             <div class="form-group">
                 <CustomButton OnClick="OnClickRegistration" Text="Registrase" Class="btn-login" />
@@ -40,6 +48,8 @@
     public string? Username { get; set; }
     public string? Password { get; set; }
     public string? RepeatPassword { get; set; }
+    public bool TermsAndConditions { get; set; } = false;
+    public bool PrivacyPolicy { get; set; } = false;
     public bool FormSubmitted { get; set; } = false;
 
 
@@ -51,15 +61,23 @@
     void OnClickRegistration()
     {
         FormSubmitted = true;
-        if (string.IsNullOrEmpty(Username) || string.IsNullOrEmpty(Password))
+        if (string.IsNullOrEmpty(Email) ||
+        string.IsNullOrEmpty(Username) ||
+        string.IsNullOrEmpty(Password) ||
+        string.IsNullOrEmpty(RepeatPassword) ||
+        !TermsAndConditions || !PrivacyPolicy)
         {
             ToastService.ShowToast(ToastLevel.Warning, "Complete todos los campos obligatorios para continuar");
+        }
+        else if (Password != RepeatPassword)
+        {
+            ToastService.ShowToast(ToastLevel.Warning, "Los campos de contraseña no coinciden");
         }
         else
         {
             LoaderService.Show();
             Navigation.NavigateTo("/inicio");
-            // ToastService.ShowToast(ToastLevel.Error, "Credenciales no validas");
+            //ToastService.ShowToast(ToastLevel.Error, "Credenciales no validas");
         }
     }
 

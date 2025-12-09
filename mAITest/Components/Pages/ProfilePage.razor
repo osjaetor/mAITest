@@ -1,25 +1,154 @@
 ﻿@page "/perfil"
-@layout MainLayout
+@layout GreyHeaderLayout
 @inject AppConfig AppConfig
 @inject NavigationManager Navigation
 @inject LoaderService LoaderService
 @inject ToastService ToastService
 @rendermode InteractiveServer
 
-<PageTitle>@AppConfig.ProjectName</PageTitle>
+<PageTitle>Perfil - @AppConfig.ProjectName</PageTitle>
 
 <div id="profile">
-    
+    <section class="personal-data">
+        <span class="title-section">Datos personales</span>
+        <div class="form">
+            <div class="field">
+                <CustomInput Type="text" @bind-Value="@Email" Label="Correo electrónico*" Placeholder="Correo electrónico" Disabled="true" Required="true" Validate="FormSubmitted" />
+            </div>
+            <div class="field">
+                <CustomInput Type="text" @bind-Value="@Username" Label="Nombre de usuario*" Placeholder="Nombre de usuario" Required="true" Validate="FormSubmitted" />
+            </div>
+            <div class="actions">
+                <CustomButton OnClick="OnClickSaveForm" Text="Guardar" Class="btn-save" />
+            </div>
+        </div>
+    </section>
+    <section class="personal-data">
+        <span class="title-section">Contraseña</span>
+        <div class="form">
+            <div class="field">
+                <CustomInput Type="password" @bind-Value="@LastPassword" Label="Contraseña actual*" Placeholder="Contraseña actual" Required="true" Validate="Form2Submitted" />
+            </div>
+            <div class="field">
+                <CustomInput Type="password" @bind-Value="@NewPassword" Label="Contraseña nueva*" Placeholder="Contraseña nueva" Required="true" Validate="Form2Submitted" />
+            </div>
+            <div class="field">
+                <CustomInput Type="password" @bind-Value="@RepeatPassword" Label="Confirmar contraseña*" Placeholder="Confirmar contraseña" Required="true" Validate="Form2Submitted" />
+            </div>
+            <div class="actions">
+                <CustomButton OnClick="OnClickChangePassword" Text="Cambiar contraseña" Class="btn-save" />
+            </div>
+        </div>
+        </section>
+    <section class="plans">
+        <span class="title-section">Planes</span>
+        <div class="plans-grid">
+            <div class="plan">
+                <div class="plan-header">
+                    <span class="plan-name">Plan 1</span>
+                </div>
+                <div class="plan-content">
+                    <span class="plan-price">20€</span>
+                    <ul class="plan-description">
+                        <li>Lorem ipsum dolor sit</li>
+                        <li>Adipiscing elit, sed</li>
+                        <li>Lorem ipsum</li>
+                        <li>Amet, consectetuer</li>
+                    </ul>
+                    <div class="current-plan">
+                        <span>Plan actual</span>
+                    </div>
+                </div>
+            </div>
+            <div class="plan">
+                <div class="plan-header">
+                    <span class="plan-name">Plan 2</span>
+                </div>
+                <div class="plan-content">
+                    <span class="plan-price">20€</span>
+                    <ul class="plan-description">
+                        <li>Lorem ipsum dolor sit</li>
+                        <li>Adipiscing elit, sed</li>
+                        <li>Lorem ipsum</li>
+                        <li>Amet, consectetuer</li>
+                    </ul>
+                    <CustomButton OnClick="OnClickSubscribePlan" Text="Contratar" Class="btn-subscribe" />
+                </div>
+            </div>
+            <div class="plan">
+                <div class="plan-header">
+                    <span class="plan-name">Plan 3</span>
+                </div>
+                <div class="plan-content">
+                    <span class="plan-price">20€</span>
+                    <ul class="plan-description">
+                        <li>Lorem ipsum dolor sit</li>
+                        <li>Adipiscing elit, sed</li>
+                        <li>Lorem ipsum</li>
+                        <li>Amet, consectetuer</li>
+                    </ul>
+                    <CustomButton OnClick="OnClickSubscribePlan" Text="Contratar" Class="btn-subscribe" />
+                </div>
+            </div>
+        </div>
+    </section>
 </div>
 
 @code {
-   
+    public string? Email { get; set; }
+    public string? Username { get; set; }
+    public string? LastPassword { get; set; }
+    public string? NewPassword { get; set; }
+    public string? RepeatPassword { get; set; }
+    public bool FormSubmitted { get; set; } = false;
+    public bool Form2Submitted { get; set; } = false;
+
     protected override void OnInitialized()
     {
+        Email = "test@test.com";
         LoaderService.Hide();
     }
 
+    private void OnClickSaveForm()
+    {
+        FormSubmitted = true;
+        if (string.IsNullOrEmpty(Email) ||
+        string.IsNullOrEmpty(Username))
+        {
+            ToastService.ShowToast(ToastLevel.Warning, "Complete todos los campos obligatorios para continuar");
+        }
+        else
+        {
+            LoaderService.Show();
+            ToastService.ShowToast(ToastLevel.Success, "Datos guardados correctamente");
+            LoaderService.Show();
+        }
+    }
 
+    private void OnClickChangePassword()
+    {
+        Form2Submitted = true;
+        if (string.IsNullOrEmpty(LastPassword) ||
+        string.IsNullOrEmpty(NewPassword) ||
+        string.IsNullOrEmpty(RepeatPassword))
+        {
+            ToastService.ShowToast(ToastLevel.Warning, "Complete todos los campos obligatorios para continuar");
+        }
+        else if (NewPassword != RepeatPassword)
+        {
+            ToastService.ShowToast(ToastLevel.Warning, "Los campos de contraseña no coinciden");
+        }
+        else
+        {
+            LoaderService.Show();
+            ToastService.ShowToast(ToastLevel.Success, "Contraseña modificada correctamente");
+            LoaderService.Show();
+        }
+    }
+    private void OnClickSubscribePlan()
+    {
+
+    }
 }
 
 
